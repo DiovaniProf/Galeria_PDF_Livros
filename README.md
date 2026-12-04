@@ -1,3 +1,9 @@
+# Biblioteca Digital Imersiva — V5.3 (correção definitiva do erro replaceWith)
+
+Corrige a causa demonstrada no erro `Failed to execute 'replaceWith' on 'Element': The new child element contains the parent`. O canvas da página agora é retirado do DOM antes de ser anexado à moldura de destaques. A alteração mantém a anotação e os seis modos de leitura.
+
+Para atualizar o GitHub, substitua os seis arquivos pelo conteúdo deste pacote. Não limpe dados do site: os livros e anotações continuam armazenados no IndexedDB do mesmo endereço. Atualize o navegador forçadamente após publicar.
+
 # Biblioteca Digital Imersiva — V5.2 (correção de renderização)
 
 Esta versão corrige condições de concorrência na renderização de páginas com PDF.js,

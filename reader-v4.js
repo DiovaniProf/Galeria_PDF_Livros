@@ -80,8 +80,16 @@ function makeLayer(pageNumber,canvas){
 renderPage=async function(pageNumber,container,token){
   await baseRenderPage(pageNumber,container,token);
   if(token!==state.loadToken||!pageNumber||pageNumber>state.pdf.numPages)return;
-  const canvas=container.querySelector('canvas');if(!canvas)return;
-  canvas.replaceWith(makeLayer(pageNumber,canvas));
+  // O canvas deve sair do DOM ANTES de ser inserido na moldura.
+  // Caso contrário, canvas.replaceWith(frame) tenta inserir um ancestral
+  // dentro do próprio descendente e lança HierarchyRequestError.
+  const canvas=Array.from(container.children).find(el=>el.tagName==='CANVAS');
+  if(!canvas || token!==state.loadToken)return;
+  const placeholder=document.createComment('posição da página');
+  canvas.replaceWith(placeholder);
+  const frame=makeLayer(pageNumber,canvas);
+  if(token!==state.loadToken){placeholder.remove();return;}
+  placeholder.replaceWith(frame);
 };
 renderSpread=async function(){
   if(!state.pdf)return;
