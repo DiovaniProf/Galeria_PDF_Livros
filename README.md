@@ -1,3 +1,19 @@
+# Atualização V7.7 — Estação de Produção Multimídia e Geometria Interativa
+
+**Pacote incremental, sem imagens.** Extraia os arquivos na raiz do repositório GitHub Pages que já contém a V7.5 ou a V7.6. O ZIP é cumulativo em relação à V7.5: inclui também os quatro arquivos da V7.6 necessários para a escrita e a estação. Substitua os homônimos; não apague imagens, salas, scripts ou estilos que não estão neste ZIP. As bases IndexedDB e chaves de personalização permanecem as mesmas.
+
+## Novidades
+- Central em tela inteira, com o título solicitado também no seletor das seis identidades; 24 ferramentas e glossário atualizado.
+- Selecione a figura para mover, redimensionar e girar pela alça superior (Shift ajusta a 15°). Em triângulos, arraste os vértices individualmente; os outros dois permanecem fixos. Alterar vértices de um triângulo girado redefine sua caixa delimitadora sem alterar os outros pontos na página. As medidas usam coordenadas relativas à página. Mantenha proporções durante redimensionamento; ao desenhar retângulos/elipses, cria quadrados/círculos.
+- Cor interna e do contorno independentes, transparência interna, opacidade do contorno, espessura e rotação. Ajuste os controles e clique Aplicar à seleção para atualizar uma figura existente. Duplicar e ordenar objetos também disponíveis. Dados antigos continuam usando a cor original para contorno e interior.
+- Precisão geométrica: malha auxiliar normal, quadriculada e pontilhada, espaçamento, opacidade, encaixe à malha, réguas e guias de alinhamento. As réguas usam unidades proporcionais à largura da página (1000 unidades), não centímetros físicos. Guias mostram alinhamento próximo ao centro ou às caixas de outros objetos enquanto se arrasta. Auxiliares visuais não integram o PDF exportado.
+- Nova página: branca, quadriculada, pontilhada ou pautada, em A4 vertical/horizontal ou 16:9. Cria uma representação PDF real que pode ser editada na estação, ou acrescentada a uma cópia do material aberto. O fundo escolhido integra o PDF. A sessão segue os destinos da V7.6: galeria, portfólio, deletar, baixar original.
+- Todas as funcionalidades da V7.6 permanecem: importação, cópia independente, texto editável, teclado virtual, formatação, galeria e portfólio. Office continua com representação para estudo, não edição nativa. Google Drive exige configuração OAuth já descrita abaixo.
+
+Os objetos geométricos mantêm suas propriedades ao salvar/recuperar o registro e na exportação do PDF anotado. O PDF exportado é uma representação das marcações, não um arquivo Office nativo. Teste a importação e exportação em GitHub Pages antes de utilizar materiais importantes.
+
+---
+
 # Biblioteca Digital Imersiva — V7.5 | Universos do Conhecimento
 
 **Infinite Worlds — Muitos universos. Infinitas formas de aprender.**
@@ -190,3 +206,30 @@ Atualização incremental sobre V6.1 Flipbook Adaptativo, com a estética Wonder
 - PDF anotado e cópia em PDF aplicam geometria vetorial. Livro anotado DOCX incorpora as formas na imagem da página. Portfólios mantêm referências textuais. O PDF original permanece intacto.
 
 Validação: sintaxe JS, estrutura do pacote, lógica de geometria e teste de interface Chromium com scripts locais e uma página simulada. A política do ambiente bloqueou a navegação HTTP local; PDF.js, PDF-lib, DOCX e persistência real em IndexedDB não puderam ser testados ponta a ponta. O teste de salvamento da interface empregou um substituto em memória. Conferir no GitHub Pages com um PDF real antes de uso em aula.
+
+# V7.6 — Escrita Interativa e Estação Multimídia
+
+## Atualizar no GitHub Pages
+Extraia o ZIP completo e copie todos os arquivos diretamente para a raiz do repositório, substituindo os homônimos. Mantenha a mesma URL do GitHub Pages para conservar a IndexedDB existente. Faça backup antes; não limpe os dados do site. Os 15 fundos originais, as nove salas disponíveis e as funções V7.5 foram mantidos. Novos arquivos: `estacao-v76.js`, `estacao-v76.css`. O banco permanece na versão 2; não é exigida migração destrutiva.
+
+## Estação multimídia
+- Use **Importar material** na barra do leitor, ou na galeria, mesmo sem livros cadastrados.
+- Escolha Meu computador (inclui pasta sincronizada do Drive) ou Google Drive. Selecione PDF, DOCX, XLS, XLSX, PPTX, JPG/JPEG ou PNG, com até 80 MB.
+- **Trabalhar com o material importado:** abre sessão temporária; somente salvar explicitamente cria um registro na galeria ou no portfólio.
+- **Guardar uma cópia original na galeria:** arquiva o arquivo de origem sem anotações, e abre versão de trabalho independente.
+- **Acrescentar páginas:** quando existe um material aberto, pode juntar a representação do arquivo importado ao final de uma cópia do material atual. As marcações e notas anteriores são copiadas. As fontes ficam disponíveis no painel Destinos.
+- **Estação · Destinos**: Salvar na galeria, Salvar no portfólio, Deletar sessão de trabalho, Baixar arquivo original. Salvamentos sucessivos no mesmo destino atualizam a cópia daquele destino na sessão; destinos distintos têm IDs e registros independentes. Deletar a sessão não remove arquivos já arquivados. Para excluir um arquivo arquivado, use o menu da galeria ou a lista de materiais salvos no portfólio.
+- Na galeria, menu ⋯ > Abrir na estação / Baixar arquivo original. No portfólio, seção Materiais salvos no portfólio > Abrir na estação. O arquivo original permanece intacto; as anotações são dados separados e editáveis, e o PDF anotado é uma exportação derivada. Uma sessão temporária não é recuperável após fechar/atualizar a página sem salvar; use Destinos antes de sair.
+- Os documentos originais, PDFs de estudo e registros são guardados localmente por IndexedDB. Não há publicação automática dos documentos ou sincronização entre computadores.
+
+## Compatibilidade e limites de renderização
+PDF: layout original (documentos sem senha). JPG/PNG: página proporcional à imagem. DOCX: versão de estudo paginada com o texto dos parágrafos; tabelas têm conteúdo textual sequencial, imagens e layout avançado não são reproduzidos. XLS/XLSX: versão de estudo por aba com valores exibidos, blocos de linhas e colunas; não é editor de fórmulas, gráficos ou células e textos longos podem ser cortados na célula da prévia. PPTX: versão de estudo com proporção dos slides, textos, imagens incorporadas e cores básicas; temas, layouts herdados, elementos agrupados, gráficos, animações e transições não são reproduzidos integralmente. Limite de 300 páginas para conversões Office; divida materiais extensos. Para fidelidade visual, exporte Office para PDF antes de importar. Os originais são preservados para download; o editor não grava no Word, Excel, PowerPoint ou Drive nativamente. Dependências de conversão são carregadas sob demanda da internet (JSZip 3.10.1, SheetJS 0.20.3); PDF.js, PDF-lib e DOCX permanecem como na versão anterior.
+
+## Google Drive — importação direta opcional
+Sem configuração, utilize Drive para computador ou baixe o material do Drive e use Meu computador. Para acesso direto à nuvem, habilite Google Drive API em um projeto Google Cloud, configure a tela de consentimento OAuth, crie um cliente OAuth do tipo aplicativo Web, adicione a origem JavaScript autorizada `https://SEU-USUARIO.github.io` (sem caminho do repositório) e, em modo de teste, cadastre usuários autorizados. Na janela Importar material > Configurar Google Drive, informe o Client ID (não informe segredo), salve e clique Google Drive. A permissão `drive.readonly` permite listar e importar arquivos acessíveis; pode exigir aprovação/verificação do Google para distribuição pública. O token é usado em memória, não é persistido. Google Docs, Sheets e Slides nativos são exportados para PDF pela API; esse PDF passa a ser a fonte recebida, não o documento nativo na nuvem. A API impõe limites de exportação, acesso e download. Não há upload de volta para a nuvem nem gravação no arquivo original. Documentação oficial: https://developers.google.com/workspace/drive/api/guides/manage-downloads e https://developers.google.com/workspace/drive/api/guides/search-files.
+
+## Central de edição
+Ao abrir a caixa de ferramentas, o painel ocupa toda a área da tela. São 20 atalhos em 4 colunas × 5 linhas. Glossário explica cada função. Escolha a ferramenta para retornar à página, ou use **Usar na página**; **Expandir** reabre o painel. Caixa de texto: clique na página e digite pelo teclado físico ou virtual. Formate fonte, tamanho relativo à página, cor, negrito, itálico, sublinhado, alinhamento, fundo, opacidade e borda. Selecionar / Mover texto permite arrastar e redimensionar. Duplo clique ou Aplicar à seleção permite reeditar. O conteúdo é armazenado como objeto de texto com coordenadas normalizadas; a visualização e as exportações PDF/DOCX usam representação gráfica para preservar os caracteres e o estilo. Desfazer/refazer, borracha e limpar página também operam sobre textos. O backup JSON do diário mantém os objetos de texto.
+
+## Validação da entrega
+Sintaxe de todos os JavaScript e integridade ZIP verificadas. Teste isolado Chromium com HTML/CSS/JS reais (sem carregar dependências externas): 20 atalhos, 20 entradas do glossário, painel 1440 × 900, abertura e fechamento do glossário, inserção de texto com teclado virtual, desfazer/refazer e seletor de importação. A política do navegador de teste bloqueou navegação a arquivos locais; importação e exportação de PDFs reais, conversões Office, persistência real de blobs e autorização Drive precisam ser validadas no GitHub Pages. Não foram fornecidas credenciais OAuth. Não há garantia de fidelidade de conversões Office.

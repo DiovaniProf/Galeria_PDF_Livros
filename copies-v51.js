@@ -26,14 +26,14 @@
   for(const n of snap.notes){lines('PAGINA '+n.page,{bold:true,size:12});lines(n.text);y-=11}
   y-=10;lines('REFERENCIAS DOS DESTAQUES',{bold:true,size:14});y-=8;
   if(!snap.marks.length)lines('Nenhum destaque registrado.');
-  for(const m of snap.marks)lines('Pagina '+m.page+' | Cor '+m.color+' | Area: '+Math.round(m.x*100)+'% da esquerda, '+Math.round(m.y*100)+'% do topo.');
+  for(const m of snap.marks)lines('Pagina '+m.page+' | '+(m.shape==='text'?'Texto: '+m.text:'Cor '+m.color+' | Area: '+Math.round(m.x*100)+'% da esquerda, '+Math.round(m.y*100)+'% do topo.'));
   y-=16;lines('SINTESE PESSOAL',{bold:true,size:14});lines('Espaco para complementar suas reflexoes apos a exportacao.');
   return new Blob([await doc.save()],{type:'application/pdf'});
  }
  async function pdfBook(snap){
   if(!window.PDFLib)throw Error('pdf-lib não carregou.');
   const doc=await PDFLib.PDFDocument.load(await snap.book.pdf.arrayBuffer());const pages=doc.getPages();
-  for(const m of snap.marks){const page=pages[m.page-1];if(!page)continue;V7Mark.paintPDF(page,m);
+  for(const m of snap.marks){const page=pages[m.page-1];if(!page)continue;await V7Mark.paintPDF(page,m,doc);
   }
   if(snap.notes.length){const f=await doc.embedFont(PDFLib.StandardFonts.Helvetica),head=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);let p=null,y=0;const W=595,H=842,L=52;function newPage(){p=doc.addPage([W,H]);y=H-52;p.drawText('DIARIO DE LEITURA - ANOTACOES',{x:L,y,size:16,font:head,color:PDFLib.rgb(.07,.24,.4)});y-=40}
    newPage();for(const n of snap.notes){if(y<90)newPage();p.drawText('PAGINA '+n.page,{x:L,y,size:12,font:head});y-=22;for(const line of wrap(n.text,f,11,W-2*L)){if(y<60)newPage();p.drawText(line||' ',{x:L,y,size:11,font:f});y-=17}y-=14}
@@ -49,7 +49,7 @@
   for(const n of snap.notes){children.push(para('Página '+n.page,{heading:docx.HeadingLevel.HEADING_2}),para(n.text))}
   children.push(para('DESTAQUES COLORIDOS',{heading:docx.HeadingLevel.HEADING_1}));
   if(!snap.marks.length)children.push(para('Nenhum destaque registrado.'));
-  for(const m of snap.marks)children.push(para(`Página ${m.page} — cor ${m.color}; posição aproximada ${Math.round(m.x*100)}% horizontal e ${Math.round(m.y*100)}% vertical.`));
+  for(const m of snap.marks)children.push(para(m.shape==='text'?`Página ${m.page} — Texto: ${m.text}`:`Página ${m.page} — cor ${m.color}; posição aproximada ${Math.round(m.x*100)}% horizontal e ${Math.round(m.y*100)}% vertical.`));
   children.push(para('SÍNTESE FINAL',{heading:docx.HeadingLevel.HEADING_1}),para('Registre aqui o que você aprendeu com esta leitura.'));
   const document=new docx.Document({sections:[{children}]});return docx.Packer.toBlob(document);
  }

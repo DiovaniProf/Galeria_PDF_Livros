@@ -30,7 +30,7 @@ function openReadingDB(){
   });return reading.dbPromise;
 }
 async function notesRead(id){const db=await openReadingDB();return new Promise((ok,no)=>{const r=db.transaction('anotacoes','readonly').objectStore('anotacoes').get(id);r.onsuccess=()=>ok(r.result||{id,entries:[],marks:[],lastPage:1,preferredMode:'flip'});r.onerror=()=>no(r.error)})}
-async function notesPersist(){if(!reading.record)return;reading.record.lastPage=state.page;reading.record.preferredMode=reading.mode;const data=structuredClone(reading.record);const db=await openReadingDB();return new Promise((ok,no)=>{const t=db.transaction('anotacoes','readwrite');t.objectStore('anotacoes').put(data);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function notesPersist(){if(!reading.record)return;reading.record.lastPage=state.page;reading.record.preferredMode=reading.mode;if(reading.record.id.startsWith("estacao-temp-"))return;const data=structuredClone(reading.record);const db=await openReadingDB();return new Promise((ok,no)=>{const t=db.transaction('anotacoes','readwrite');t.objectStore('anotacoes').put(data);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 function notesSchedule(){clearTimeout(reading.saveTimer);reading.saveTimer=setTimeout(()=>notesPersist().catch(e=>toast('Falha ao salvar anotações: '+e.message,true)),450)}
 function modePicker(id=null){reading.pendingId=id;const dialog=$('modeDialog');($('reader').hidden?document.body:$('reader')).append(dialog);const grid=$('modeGrid');grid.replaceChildren();for(const mode of MODES){const b=document.createElement('button');b.type='button';b.className='mode-option'+(reading.mode===mode.id?' selected':'');b.innerHTML=`<span class="mode-icon">${mode.icon}</span><b>${mode.name}</b><small>${mode.desc}</small>`;b.onclick=()=>{reading.mode=mode.id;$('modeDialog').hidden=true;const openId=reading.pendingId;reading.pendingId=null;if(openId)loadV4Reader(openId);else if(state.pdf){if(reading.record)notesSchedule();state.zoom=1;state.page=Math.min(state.page,state.pdf.numPages);renderSpread()}};grid.append(b)}$('modeDialog').hidden=false;}
 function closeModePicker(){$('modeDialog').hidden=true;reading.pendingId=null}
@@ -144,7 +144,7 @@ async function exportAnnotated(){
     const pages=pdf.getPages();
     for(const m of reading.record?.marks||[]){
       const page=pages[m.page-1];if(!page)continue;
-      V7Mark.paintPDF(page,m);
+      await V7Mark.paintPDF(page,m,pdf);
     }
     const entries=reading.record?.entries||[];
     if(entries.length){

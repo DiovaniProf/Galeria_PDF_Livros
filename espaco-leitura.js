@@ -22,7 +22,7 @@
  let history=(()=>{const a=safeGet('bdi-v75-history',[]);return Array.isArray(a)?a.filter(r=>r&&typeof r.id==='string'&&Number.isFinite(r.time)):[]})();
  let labels=true,bookToken=0;
  function stamp(id){history=[{id,time:Date.now()},...history.filter(h=>h.id!==id)].slice(0,300);safeSet('bdi-v75-history',history)}
- const oldLoad=loadV4Reader;loadV4Reader=async function(id){await oldLoad(id);if(state.readerId===id&&state.pdf)stamp(id)};
+ const oldLoad=loadV4Reader;loadV4Reader=async function(id){await oldLoad(id);if(state.readerId===id&&state.pdf&&!id.startsWith("estacao-temp-"))stamp(id)};
  function closeRoom(){if(dlg.open)dlg.close()}
  function navigateView(v){closeRoom();if(v==='gerador')startNew();else switchView(v)}
  function act(key){if(key==='appearance'){closeRoom();$('appearanceDialog').showModal();return}if(['favorites','history','tools','leitor'].includes(key)){closeRoom();showBooks(key);return}navigateView(key)}
