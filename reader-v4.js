@@ -95,7 +95,7 @@ renderPage=async function(pageNumber,container,token){
 renderSpread=async function(){
   if(!state.pdf)return;
   updateToolbar();
-  if(['continuous','thumbnails'].includes(reading.mode))return renderExtra();
+  if(['continuous','thumbnails'].includes(reading.mode)){ $('reader').classList.remove('adaptive-fit','adaptive-last','adaptive-controls-hidden');return renderExtra(); }
   reading.extraToken++;$('extraPages').hidden=true;$('book').hidden=false;$('pageLeft').hidden=false;$('pageRight').hidden=false;
   await baseRenderSpread();
   $('notesPage').value=state.page;notesSchedule();
@@ -105,10 +105,6 @@ navigate=async function(delta){if(!state.pdf)return;
     state.page=Math.min(state.pdf.numPages,Math.max(1,state.page+delta));
     $('extraPages').querySelector(`[data-extra-page="${state.page}"]`)?.scrollIntoView({behavior:'smooth',block:'start'});
     $('jumpPage').value=state.page;notesSchedule();return;
-  }
-  if(reading.mode!=='flip'){
-    state.page=Math.min(state.pdf.numPages,Math.max(1,state.page+delta*(isSingle()?1:2)));
-    await renderSpread();return;
   }
   await baseNavigate(delta);notesSchedule();
 };

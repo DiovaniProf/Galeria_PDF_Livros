@@ -1,3 +1,12 @@
+# V6.1 — Flipbook adaptativo
+
+- Páginas dimensionadas pelo formato original de cada página do PDF. Slides 16:9 em dupla começam nas páginas 1–2, depois 3–4; livros verticais mantêm a abertura tradicional.
+- Botão Uma/Duas páginas alterna Livro realista e Apresentação imersiva. Em celulares estreitos, uma página é automática.
+- Tela cheia usa a maior área proporcional, com controles temporariamente ocultos (mova o mouse/toque ou use o teclado para mostrá-los). Ao abrir notas ou destaques, os controles ficam disponíveis.
+- Duas páginas 16:9 formam uma proporção 32:9: em um monitor 16:9 sobram faixas acima e abaixo, sem moldura de papel artificial. Uma página 16:9 ocupa a tela inteira quando a tela também é 16:9.
+- Importação continua sendo de PDF: exporte o PPTX como PDF preservando as dimensões originais dos slides.
+- Os seis temas, imagens JPG e banco IndexedDB existentes são mantidos.
+
 # Biblioteca Digital Imersiva — V6.0 Multiverse Edition
 
 ## Publicação no GitHub Pages
