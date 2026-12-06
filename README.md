@@ -1,3 +1,69 @@
+# Biblioteca Digital Imersiva — V7.5 | Universos do Conhecimento
+
+**Infinite Worlds — Muitos universos. Infinitas formas de aprender.**
+
+## V7.5 — Espaço Leitura / Refúgios do Saber
+
+Esta atualização usa como base o pacote completo anterior, identificado como V8 Infinite Worlds. O número público desta entrega é V7.5, por solicitação do autor. Não é uma reversão técnica de recursos.
+
+### Como usar
+- Extraia todos os arquivos do ZIP para a **raiz** do mesmo repositório GitHub Pages. Substitua os arquivos homônimos e mantenha todos os JPGs. Não altere a URL do site se desejar conservar os registros locais.
+- No portal inicial, o botão **Como usar o ESPAÇO LEITURA** apresenta as nove funções e o patrimônio visual: 15 universos originais, 15 salas previstas (9 disponíveis + 6 em preparação) e 90 combinações (15 temas × 6 nomes).
+- Selecione um universo; no acervo, clique em **Espaço Leitura** no cabeçalho ou em **Entrar na sala**. Os objetos possuem regiões clicáveis e atalhos equivalentes abaixo da imagem. O botão **Ocultar atalhos** remove os indicadores sobre a arte, mantendo os botões inferiores acessíveis.
+- Estante: Acervo; quadro esquerdo: Estúdio; quadro central: Diário; quadro direito: Portfólio; sofá central: iniciar/retomar leitura; mesa: selecionar um livro e abrir edição; janela: estética; poltrona esquerda: favoritos; poltrona direita: histórico. Favoritos são marcados pela estrela da lista; histórico é registrado quando o PDF é aberto com sucesso. Os dados ficam no navegador, não em um servidor.
+- Central de edição: 16 cartões funcionais em quatro colunas, ligados aos controles originais. A paleta de quatro cores de cada universo foi extraída da figura do segundo anexo. As quatro cores aparecem na central e no catálogo de detalhes. As cores antigas e a cor personalizada continuam disponíveis. A nova pergunta de identidade é “Qual nome deseja atribuir à sua caixa de ferramentas para editar e marcar textos e imagens em seus materiais?”.
+
+### Imagens e disponibilidade
+| Tema | Arquivo da sala | Situação |
+|---|---|---|
+| 01 | sala_01_knowledge.jpg | Disponível |
+| 02 | sala_02_blue.jpg | Disponível |
+| 03 | sala_03_oxford.jpg | Disponível — última imagem enviada; edição dos quadros pendente |
+| 04 | sala_04_quantum.jpg | Disponível |
+| 05 | sala_05_wonder.jpg | Disponível |
+| 06 | sala_06_horizon.jpg | Disponível |
+| 07 | sala_07_art.jpg | Disponível — versão com os quadros substituídos |
+| 08 | sala_08_sport.jpg | Disponível — artes marciais e atletismo na mesa |
+| 09 | sala_09_academic.jpg | Disponível — versão anterior à edição solicitada dos dois quadros |
+| 10–15 | ainda não incluídos | Em preparação |
+
+Os 15 fundos originais continuam inalterados. Para acrescentar novas salas, adicione os JPGs 16:9 à raiz e associe os respectivos nomes na lista de salas em `themes.js` (atualmente configurada para os temas 01–09). As posições dos nove pontos são percentuais, definidas em `espaco-leitura.js`; podem ser refinadas para cada sala se necessário.
+
+### Validação da V7.5
+- Sintaxe de todos os scripts verificada com Node.js; IDs HTML únicos; referências locais presentes; 24 JPGs de 1920 × 1080.
+- Teste isolado da interface no Chromium em memória: 15 cartões do portal, 9 funções, catálogo de salas com 6 pendências, navegação ao Estúdio, sala indisponível, 16 atalhos, seleção de triângulo/caneta e cor da paleta; sem erros JavaScript no teste.
+- O ambiente bloqueou a navegação ao servidor local. O teste isolado não verifica integração real com CDN, IndexedDB ou PDFs. Valide no site publicado com um PDF de teste e exportação/backup antes de usar com alunos.
+
+## Instalação / atualização no GitHub Pages
+
+1. Faça uma cópia de segurança do repositório e exporte os diários existentes antes de atualizar. O acervo local continua no mesmo domínio e navegador; não limpe os dados do site.
+2. Extraia o ZIP e copie todos os arquivos diretamente para a raiz do repositório (não para uma subpasta). Substitua os arquivos homônimos. As seis imagens originais mantêm os nomes anteriores. Os nove novos JPGs usam prefixos 07–15.
+3. Aguarde a publicação do GitHub Pages e recarregue a página com Ctrl+F5. Se necessário, confira o console do navegador.
+4. O portal apresenta 15 imagens (14 anteriores + Green Future), em três colunas no desktop, duas no tablet e uma em telas pequenas. A preferência estética continua armazenada localmente.
+
+## V7.0 e V7.1 incorporadas
+
+- Preservação dos seis modos de leitura, flipbook adaptativo, páginas 16:9, zoom, foco, tela cheia, acervo, Diário, Estúdio e Portfólio.
+- Destaques em retângulos, quadrados, círculos e ovais; contorno, preenchimento, cores, transparência, espessura, seleção, mover/redimensionar, borracha, desfazer/refazer e limpar página.
+- Caneta livre: arraste para desenhar. Pressione Shift durante o traçado e mantenha até soltar o mouse para obter um segmento reto do ponto inicial ao final. Linha reta, seta, seta dupla, marca-texto livre, triângulo e hexágono também estão disponíveis. Shift nas formas conserva a proporção regular da caixa delimitadora.
+- Personalização da central no menu Estética ou no próprio painel de edição. Seis títulos e ícones, menu suspenso, seis cartões selecionáveis e imagem panorâmica do universo vigente. A escolha altera a identidade, não o motor de edição. A interface dinâmica evita 90 arquivos de imagem. As artes de seleção anteriormente apresentadas são referências de layout; os botões desta versão são HTML/SVG/CSS reais, não uma imagem estática clicável.
+- Traços são armazenados em coordenadas relativas junto aos destaques antigos; exportação JSON inclui os pontos. As rotinas de exportação PDF e DOCX foram estendidas para desenhar os novos tipos. Não há alteração no PDF original.
+- As preferências de nome e estética são salvas no navegador. Não há sincronização automática entre dispositivos.
+
+## Verificação histórica do pacote-base
+
+Verificados: sintaxe de todos os JS (Node), referências locais, IDs HTML únicos, 15 imagens JPG 1920×1080 e 77 verificações de geometria e adaptadores de renderização com mocks de PDF e canvas. A navegação do Chromium no ambiente de teste foi bloqueada por política do ambiente. Ainda não houve teste ponta a ponta com PDF real, importação/exportação e IndexedDB no site publicado. As bibliotecas PDF.js, PDF-lib e DOCX continuam carregadas via CDN e dependem de conexão.
+
+### Checklist no site publicado
+
+- Abrir os 15 universos; conferir as três colunas no desktop.
+- Cadastrar PDF comum e PDF de slides; alternar uma/duas páginas e tela cheia.
+- Abrir a central; escolher um título; confirmar persistência ao recarregar.
+- Desenhar livremente, com Shift, em linha horizontal/vertical/diagonal; testar formas, transparência, desfazer/refazer, seleção e borracha.
+- Fechar/reabrir o livro; exportar JSON, PDF anotado e DOCX; conferir o posicionamento das marcas e importar backup de teste.
+
+## Histórico das versões anteriores
+
 # V6.1 — Flipbook adaptativo
 
 - Páginas dimensionadas pelo formato original de cada página do PDF. Slides 16:9 em dupla começam nas páginas 1–2, depois 3–4; livros verticais mantêm a abertura tradicional.
@@ -110,3 +176,17 @@ Compatibilidade: backups JSON gerados por esta V5.0. Os diários da V4.0 continu
 A barra do leitor ganhou **Gerar minha cópia**. Escolha Livro Anotado ou Portfólio e Baixar PDF, Baixar DOCX ou Criar cópia na biblioteca. O arquivo PDF original fica inalterado; as cópias na galeria são PDFs locais separados.
 
 DOCX gerado via biblioteca docx (CDN): requer conexão à internet no primeiro acesso. Livro DOCX preserva as páginas como imagens (não como texto editável); notas e reflexões são editáveis. PDF de portfólio lista notas e referências por página para as marcações; não extrai texto de PDFs-imagem. A composição de DOCX grande pode consumir bastante memória. As cópias salvas na biblioteca usam o IndexedDB deste navegador e não são publicadas para outros usuários.
+
+## V7.0 — Central de destaques geométricos
+
+Atualização incremental sobre V6.1 Flipbook Adaptativo, com a estética Wonder World Alive já aplicada. Para atualizar um repositório existente, copie os arquivos do pacote V7 para a raiz e substitua os existentes de mesmo nome. Não apague as imagens JPG, `themes.css`, `themes.js`, `styles.css`, `adaptive.css` ou `adaptive.js`. Se ainda estiver com os temas originais da V6.1, aplique também o pacote Wonder World Alive anterior.
+
+- Abra um PDF e clique em **Destacar**. Escolha Desenhar, Selecionar/editar ou Borracha. Desenhe arrastando na página. Shift mantém o círculo/quadrado perfeito; sem Shift, use qualquer proporção.
+- Selecione a forma, cor (paleta ou seletor), contorno, preenchimento ou ambos. Transparência de 0% (opaco) a 100% (invisível); a espessura do contorno vai de 1 a 10 px no momento da criação, com escala proporcional à página.
+- Para editar, selecione a marca, arraste para mover e use a alça inferior direita para redimensionar. Ajuste os controles e clique em Aplicar à seleção. Para excluir, use Borracha ou Excluir seleção. Limpar página solicita confirmação e considera a última página visível tocada, ou a página atual.
+- Desfazer/refazer (Ctrl+Z/Ctrl+Y ou Ctrl+Shift+Z) conserva até 50 operações na sessão do livro. As marcações são salvas localmente; o histórico de operações não é salvo entre sessões.
+- Use o puxador ⠿ para mover o painel e Recolher para liberar área útil. O painel é filho do leitor para permanecer acessível no modo tela cheia.
+- As marcações mantêm coordenadas relativas à página. Destaques legados sem propriedades geométricas são tratados como retângulos preenchidos de transparência 62%, padrão compatível com a exportação anterior. Os arquivos JSON passam a incluir forma, estilo, transparência e espessura. O esquema V7 aceita backups antigos; versões anteriores não interpretam todas as propriedades V7.
+- PDF anotado e cópia em PDF aplicam geometria vetorial. Livro anotado DOCX incorpora as formas na imagem da página. Portfólios mantêm referências textuais. O PDF original permanece intacto.
+
+Validação: sintaxe JS, estrutura do pacote, lógica de geometria e teste de interface Chromium com scripts locais e uma página simulada. A política do ambiente bloqueou a navegação HTTP local; PDF.js, PDF-lib, DOCX e persistência real em IndexedDB não puderam ser testados ponta a ponta. O teste de salvamento da interface empregou um substituto em memória. Conferir no GitHub Pages com um PDF real antes de uso em aula.

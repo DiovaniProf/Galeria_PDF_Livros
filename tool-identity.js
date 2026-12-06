@@ -1,0 +1,14 @@
+/* V7.1/V8 — uma central de edição, seis identidades independentes da estética. */
+'use strict';
+(()=>{
+ const entries=[['Baú de Ferramentas','<path d="m3 9 9-5 9 5-9 5-9-5Zm0 0v10l9 5 9-5V9M12 14v10M3 9 0 5l9-5 3 4m9 5 3-4-9-5-3 4"/>'],['Ateliê do Conhecimento','<path d="M12 6C8 3 5 3 2 5v15c4-2 7-1 10 1 3-2 6-2 10-1V5c-3-2-6-2-10 1v15"/>'],['Ateliê Digital','<rect x="4" y="2" width="15" height="20" rx="2"/><path d="m14 15 8-8m-9 9 1-4 3 3-4 1"/><circle cx="11" cy="19" r=".5"/>'],['Laboratório de Ideias','<path d="M9 18h6M9 21h6M10 24h4M8 15a8 8 0 1 1 8 0l-1 3H9z"/>'],['Kit do Explorador','<circle cx="12" cy="12" r="10"/><path d="m16 7-3 7-6 3 3-7z"/>'],['Paleta do Conhecimento','<path d="M12 2a10 10 0 0 0 0 20h2a2 2 0 0 0 1-4c-1-1 0-2 2-2h2a3 3 0 0 0 3-3A10 10 0 0 0 12 2Z"/><circle cx="7" cy="9" r="1"/><circle cx="12" cy="6" r="1"/><circle cx="17" cy="9" r="1"/><circle cx="6" cy="14" r="1"/>']];
+ const key='bdi-tool-identity-v71';let active=0,hasChoice=false;try{const stored=localStorage.getItem(key);if(stored!==null&&/^[0-5]$/.test(stored)){active=+stored;hasChoice=true}}catch{}
+ const dialog=$('toolIdentityDialog'),grid=$('toolIdentityGrid'),select=$('toolIdentitySelect');let draft=active,fromAppearance=false;
+ const icon=i=>`<svg viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${entries[i][1]}</svg>`;
+ entries.forEach(([name],i)=>{select.add(new Option(name,String(i)));const b=document.createElement('button');b.type='button';b.className='tool-identity-card';b.innerHTML=icon(i)+`<span>${name}</span>`;b.onclick=()=>choose(i);grid.append(b)});
+ function choose(i){draft=i;select.value=String(i);[...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+ function refresh(){const name=entries[active][0];$('toolIdentityTitle').innerHTML=icon(active)+'<span>'+name+'</span>';$('highlightTools').setAttribute('aria-label',name);$('markToggle').innerHTML=icon(active)+'<span>'+name+'</span>';$('markToggle').title=name+' — editar e marcar páginas';}
+ function show(appearance=false){if(dialog.open)return;fromAppearance=appearance;if(appearance)document.body.append(dialog);else $('reader').append(dialog);choose(active);dialog.showModal();}
+ select.onchange=()=>choose(+select.value);$('toolIdentityClose').onclick=()=>dialog.close();$('toolIdentityConfirm').onclick=()=>{active=draft;hasChoice=true;try{localStorage.setItem(key,String(active))}catch{}refresh();dialog.close()};$('chooseToolIdentity').onclick=()=>show();$('appearanceToolIdentity').onclick=()=>{$('appearanceDialog').close();show(true)};dialog.addEventListener('close',()=>{if(fromAppearance){fromAppearance=false;$('appearanceDialog').showModal()}});
+ const original=changeMarking;changeMarking=function(value){original(value);if(reading.marking&&!hasChoice&&!dialog.open)show()};refresh();
+})();

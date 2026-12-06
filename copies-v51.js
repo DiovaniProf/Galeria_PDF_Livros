@@ -33,12 +33,7 @@
  async function pdfBook(snap){
   if(!window.PDFLib)throw Error('pdf-lib não carregou.');
   const doc=await PDFLib.PDFDocument.load(await snap.book.pdf.arrayBuffer());const pages=doc.getPages();
-  for(const m of snap.marks){const page=pages[m.page-1];if(!page)continue;const {width,height}=page.getSize(),rgb=hexRgb(m.color);const rotate=((page.getRotation().angle||0)%360+360)%360;let x,y,w,h;
-    if(rotate===90){x=m.y*width;y=m.x*height;w=m.h*width;h=m.w*height}
-    else if(rotate===180){x=(1-m.x-m.w)*width;y=m.y*height;w=m.w*width;h=m.h*height}
-    else if(rotate===270){x=(1-m.y-m.h)*width;y=(1-m.x-m.w)*height;w=m.h*width;h=m.w*height}
-    else{x=m.x*width;y=(1-m.y-m.h)*height;w=m.w*width;h=m.h*height}
-    page.drawRectangle({x,y,width:w,height:h,color:PDFLib.rgb(...rgb),opacity:.38,borderOpacity:0});
+  for(const m of snap.marks){const page=pages[m.page-1];if(!page)continue;V7Mark.paintPDF(page,m);
   }
   if(snap.notes.length){const f=await doc.embedFont(PDFLib.StandardFonts.Helvetica),head=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);let p=null,y=0;const W=595,H=842,L=52;function newPage(){p=doc.addPage([W,H]);y=H-52;p.drawText('DIARIO DE LEITURA - ANOTACOES',{x:L,y,size:16,font:head,color:PDFLib.rgb(.07,.24,.4)});y-=40}
    newPage();for(const n of snap.notes){if(y<90)newPage();p.drawText('PAGINA '+n.page,{x:L,y,size:12,font:head});y-=22;for(const line of wrap(n.text,f,11,W-2*L)){if(y<60)newPage();p.drawText(line||' ',{x:L,y,size:11,font:f});y-=17}y-=14}
@@ -66,7 +61,7 @@
     setStatus(`Preparando página ${i} de ${snap.pdf.numPages} para o Word...`);
     const page=await snap.pdf.getPage(i);const v=page.getViewport({scale:1});const scale=Math.min(1.45,1000/v.width,1300/v.height);const vp=page.getViewport({scale});
     const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.ceil(vp.width));canvas.height=Math.max(1,Math.ceil(vp.height));const ctx=canvas.getContext('2d',{alpha:false});await page.render({canvasContext:ctx,viewport:vp}).promise;
-    for(const m of snap.marks.filter(x=>x.page===i)){ctx.fillStyle=m.color;ctx.globalAlpha=.38;ctx.fillRect(m.x*canvas.width,m.y*canvas.height,m.w*canvas.width,m.h*canvas.height);ctx.globalAlpha=1}
+    for(const m of snap.marks.filter(x=>x.page===i)){V7Mark.paintCanvas(ctx,m,canvas.width,canvas.height)}
     const blob=await new Promise(ok=>canvas.toBlob(ok,'image/jpeg',.83));if(!blob)throw Error('Falha ao gerar a imagem da página '+i);
     const bytes=new Uint8Array(await blob.arrayBuffer());const maxW=480,maxH=620,k=Math.min(maxW/canvas.width,maxH/canvas.height,1);const w=Math.round(canvas.width*k),h=Math.round(canvas.height*k);
     children.push(para('Página '+i,{heading:docx.HeadingLevel.HEADING_2}));children.push(new docx.Paragraph({children:[new docx.ImageRun({data:bytes,transformation:{width:w,height:h},type:'jpg'})],spacing:{after:180}}));

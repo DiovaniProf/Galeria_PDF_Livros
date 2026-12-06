@@ -32,12 +32,13 @@ function openReadingDB(){
 async function notesRead(id){const db=await openReadingDB();return new Promise((ok,no)=>{const r=db.transaction('anotacoes','readonly').objectStore('anotacoes').get(id);r.onsuccess=()=>ok(r.result||{id,entries:[],marks:[],lastPage:1,preferredMode:'flip'});r.onerror=()=>no(r.error)})}
 async function notesPersist(){if(!reading.record)return;reading.record.lastPage=state.page;reading.record.preferredMode=reading.mode;const data=structuredClone(reading.record);const db=await openReadingDB();return new Promise((ok,no)=>{const t=db.transaction('anotacoes','readwrite');t.objectStore('anotacoes').put(data);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 function notesSchedule(){clearTimeout(reading.saveTimer);reading.saveTimer=setTimeout(()=>notesPersist().catch(e=>toast('Falha ao salvar anotações: '+e.message,true)),450)}
-function modePicker(id=null){reading.pendingId=id;const grid=$('modeGrid');grid.replaceChildren();for(const mode of MODES){const b=document.createElement('button');b.type='button';b.className='mode-option'+(reading.mode===mode.id?' selected':'');b.innerHTML=`<span class="mode-icon">${mode.icon}</span><b>${mode.name}</b><small>${mode.desc}</small>`;b.onclick=()=>{reading.mode=mode.id;$('modeDialog').hidden=true;const openId=reading.pendingId;reading.pendingId=null;if(openId)loadV4Reader(openId);else if(state.pdf){if(reading.record)notesSchedule();state.zoom=1;state.page=Math.min(state.page,state.pdf.numPages);renderSpread()}};grid.append(b)}$('modeDialog').hidden=false;}
+function modePicker(id=null){reading.pendingId=id;const dialog=$('modeDialog');($('reader').hidden?document.body:$('reader')).append(dialog);const grid=$('modeGrid');grid.replaceChildren();for(const mode of MODES){const b=document.createElement('button');b.type='button';b.className='mode-option'+(reading.mode===mode.id?' selected':'');b.innerHTML=`<span class="mode-icon">${mode.icon}</span><b>${mode.name}</b><small>${mode.desc}</small>`;b.onclick=()=>{reading.mode=mode.id;$('modeDialog').hidden=true;const openId=reading.pendingId;reading.pendingId=null;if(openId)loadV4Reader(openId);else if(state.pdf){if(reading.record)notesSchedule();state.zoom=1;state.page=Math.min(state.page,state.pdf.numPages);renderSpread()}};grid.append(b)}$('modeDialog').hidden=false;}
 function closeModePicker(){$('modeDialog').hidden=true;reading.pendingId=null}
 openReader=function(id){modePicker(id)};
 async function loadV4Reader(id){
   // Carregar as anotações do livro antes da renderização.
   try{reading.record=await notesRead(id)}catch(e){reading.record={id,entries:[],marks:[],lastPage:1};toast('Não foi possível carregar registros locais.',true)}
+  V7UI.reset();
   reading.record.preferredMode=MODES.some(m=>m.id===reading.record.preferredMode)?reading.record.preferredMode:'flip';
   const resumePage=reading.record.lastPage||1;
   await baseOpenReader(id);
@@ -50,7 +51,7 @@ async function loadV4Reader(id){
   $('diaryTransferStatus').textContent='';
   await renderSpread();
 }
-closeReader=function(){clearTimeout(reading.saveTimer);if(reading.record)notesPersist().catch(()=>{});reading.extraToken++;reading.record=null;$('extraPages').hidden=true;$('extraPages').replaceChildren();$('highlightTools').hidden=true;reading.marking=false;updateToolbar();baseCloseReader()};
+closeReader=function(){$('copiesDialog').hidden=true;closeModePicker();clearTimeout(reading.saveTimer);if(reading.record)notesPersist().catch(()=>{});reading.extraToken++;reading.record=null;V7UI.reset();$('extraPages').hidden=true;$('extraPages').replaceChildren();$('highlightTools').hidden=true;reading.marking=false;updateToolbar();baseCloseReader()};
 function isSingle(){return reading.mode==='presentation'||reading.mode==='night'||baseSinglePage()}
 singlePageMode=function(){return isSingle()};
 function updateToolbar(){
@@ -69,14 +70,7 @@ function makeLayer(pageNumber,canvas){
   const frame=document.createElement('div');frame.className='annotation-frame';frame.style.width=canvas.style.width;frame.style.height=canvas.style.height;
   frame.append(canvas);
   const layer=document.createElement('div');layer.className='annotation-overlay';layer.dataset.page=pageNumber;frame.append(layer);
-  // Renderizar destaques SALVOS sem modificar o PDF.
-  for(const m of reading.record?.marks||[]){if(m.page!==pageNumber)continue;const v=document.createElement('div');v.className='highlight-mark';v.style.cssText=`left:${m.x*100}%;top:${m.y*100}%;width:${m.w*100}%;height:${m.h*100}%;background:${m.color};`;v.title='Duplo clique para remover marcação';v.ondblclick=()=>{if(!confirm('Remover este destaque?'))return;reading.record.marks=reading.record.marks.filter(x=>x.id!==m.id);notesSchedule();renderSpread()};layer.append(v)}
-  let down=null,preview=null;
-  const point=e=>{const r=layer.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}};
-  layer.addEventListener('pointerdown',e=>{if(!reading.marking||e.button!==0)return;e.preventDefault();e.stopPropagation();down=point(e);preview=document.createElement('div');preview.className='highlight-mark preview';preview.style.background=reading.color;layer.append(preview);layer.setPointerCapture(e.pointerId)});
-  layer.addEventListener('pointermove',e=>{if(!down||!preview)return;const now=point(e),x=Math.min(down.x,now.x),y=Math.min(down.y,now.y);preview.style.left=x*100+'%';preview.style.top=y*100+'%';preview.style.width=Math.abs(down.x-now.x)*100+'%';preview.style.height=Math.abs(down.y-now.y)*100+'%'});
-  layer.addEventListener('pointerup',e=>{if(!down)return;const now=point(e),m={id:uid(),page:pageNumber,x:Math.min(down.x,now.x),y:Math.min(down.y,now.y),w:Math.abs(down.x-now.x),h:Math.abs(down.y-now.y),color:reading.color};down=null;preview?.remove();preview=null;if(m.w<.006||m.h<.006)return;reading.record.marks.push(m);notesSchedule();renderSpread();toast('Destaque registrado na página '+pageNumber)});
-  layer.addEventListener('pointercancel',()=>{down=null;preview?.remove();preview=null});return frame;
+  V7UI.attach(layer);return frame;
 }
 renderPage=async function(pageNumber,container,token){
   await baseRenderPage(pageNumber,container,token);
@@ -112,7 +106,7 @@ navigate=async function(delta){if(!state.pdf)return;
 async function makeExtraPage(num,thumb,token){
   const box=document.createElement('div');box.className=thumb?'mini-page':'scroll-page';box.dataset.extraPage=num;const label=document.createElement('span');label.textContent='Página '+num;box.append(label);
   const area=document.createElement('div');area.className='extra-canvas';box.append(area);
-  if(thumb)box.onclick=()=>{reading.mode='standard';state.page=num;renderSpread()};
+  if(thumb)box.onclick=()=>{if(reading.marking)return;reading.mode='standard';state.page=num;renderSpread()};
   const page=await state.pdf.getPage(num);if(token!==reading.extraToken)return null;
   const natural=page.getViewport({scale:1});const maxWidth=thumb?190:880;
   const scale=maxWidth/natural.width, pixel=Math.min(devicePixelRatio||1,2);
@@ -139,7 +133,7 @@ async function renderExtra(){
 function notesListRender(){const area=$('notesList');area.replaceChildren();const items=(reading.record?.entries||[]).slice().sort((a,b)=>a.page-b.page);$('notesCount').textContent=items.length+' registro(s)';for(const n of items){const box=document.createElement('div');box.className='note-entry';const top=document.createElement('div');top.className='note-entry-top';const title=document.createElement('b');title.textContent='Página '+n.page+(n.kind?' · '+n.kind:'');const actions=document.createElement('div');const go=document.createElement('button');go.type='button';go.textContent='Ir';go.onclick=()=>{state.page=n.page;renderSpread()};const del=document.createElement('button');del.type='button';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir esta anotação?')){reading.record.entries=reading.record.entries.filter(x=>x.id!==n.id);notesSchedule();notesListRender()}};actions.append(go,del);top.append(title,actions);const text=document.createElement('p');text.textContent=n.text;box.append(top,text);area.append(box)}}
 function saveNote(){const text=$('notesText').value.trim();if(!text){toast('Escreva sua anotação antes de salvar.',true);return;}const page=Math.max(1,Math.min(state.pdf.numPages,Math.floor(Number($('notesPage').value)||state.page)));reading.record.entries.push({id:uid(),page,text,kind:$('noteKind')?.value||'Registro livre',date:new Date().toISOString()});$('notesText').value='';notesSchedule();notesListRender();toast('Anotação salva para a página '+page)}
 function changeNotes(){reading.notesOpen=!reading.notesOpen;updateToolbar();if(state.pdf)renderSpread()}
-function changeMarking(value){reading.marking=typeof value==='boolean'?value:!reading.marking;updateToolbar()}
+function changeMarking(value){reading.marking=typeof value==='boolean'?value:!reading.marking;updateToolbar();V7UI.ensure();V7UI.sync();V7UI.refresh()}
 function safePdfText(t){return String(t).replace(/[\u0000-\u001f]/g,' ').replace(/[\u{10000}-\u{10ffff}]/gu,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[—–]/g,'-').replace(/[^\u0020-\u00ff]/g,'?')}
 async function exportAnnotated(){
   if(!state.readerBook||!state.pdf)return;
@@ -150,15 +144,7 @@ async function exportAnnotated(){
     const pages=pdf.getPages();
     for(const m of reading.record?.marks||[]){
       const page=pages[m.page-1];if(!page)continue;
-      const {width,height}=page.getSize();const rgb=hexRgb(m.color);
-      // PDFs comuns com rotação 0. A camada normalizada é referida às bordas exibidas.
-      const rotate=((page.getRotation().angle||0)%360+360)%360;
-      let x,y,w,h;
-      if(rotate===90){x=m.y*width;y=m.x*height;w=m.h*width;h=m.w*height}
-      else if(rotate===180){x=(1-m.x-m.w)*width;y=m.y*height;w=m.w*width;h=m.h*height}
-      else if(rotate===270){x=(1-m.y-m.h)*width;y=(1-m.x-m.w)*height;w=m.h*width;h=m.w*height}
-      else{x=m.x*width;y=(1-m.y-m.h)*height;w=m.w*width;h=m.h*height}
-      page.drawRectangle({x,y,width:w,height:h,color:PDFLib.rgb(...rgb),opacity:.38,borderOpacity:0});
+      V7Mark.paintPDF(page,m);
     }
     const entries=reading.record?.entries||[];
     if(entries.length){
@@ -183,7 +169,7 @@ function hexRgb(h){const t=h.replace('#','');return [parseInt(t.slice(0,2),16)/2
 $('modeChoiceBtn').addEventListener('click',()=>modePicker());$('modeDialogClose').addEventListener('click',closeModePicker);
 $('noteToggle').addEventListener('click',changeNotes);$('notesClose').addEventListener('click',changeNotes);
 $('markToggle').addEventListener('click',()=>changeMarking());$('highlightStop').addEventListener('click',()=>changeMarking(false));
-document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{reading.color=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===b))});
+V7UI.setup();
 $('notesSave').addEventListener('click',saveNote);$('saveAnnotated').addEventListener('click',exportAnnotated);
 $('modeDialog').addEventListener('click',e=>{if(e.target===$('modeDialog'))closeModePicker()});
 // Atualizar página ativa e salvar última página depois de saltos via campo numérico.
@@ -222,8 +208,9 @@ function validateDiaryRecord(raw){
   });
   const marks=raw.marks.map(mark=>{
     if(!isObj(mark)||typeof mark.id!=='string'||!mark.id||mark.id.length>200||idsM.has(mark.id)||!Number.isInteger(mark.page)||mark.page<1||mark.page>100000)throw Error('Destaque inválido ou repetido.');
-    if(![mark.x,mark.y,mark.w,mark.h].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=1)||mark.x+mark.w>1.001||mark.y+mark.h>1.001||!ALLOWED_MARK_COLORS.has(mark.color))throw Error('Coordenadas ou cor do destaque inválidas.');
-    idsM.add(mark.id);return {id:mark.id,page:mark.page,x:mark.x,y:mark.y,w:mark.w,h:mark.h,color:mark.color};
+    if(![mark.x,mark.y,mark.w,mark.h].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=1)||mark.x+mark.w>1.001||mark.y+mark.h>1.001||!V7Mark.validColor(mark.color))throw Error('Coordenadas ou cor do destaque inválidas.');
+    if(V7Mark.isPath(mark)&&(!Array.isArray(mark.points)||mark.points.length<2||mark.points.length>2048||mark.points.some(p=>!Array.isArray(p)||p.length!==2||p.some(v=>typeof v!=='number'||!Number.isFinite(v)||v<0||v>1))))throw Error('Traçado inválido.');
+    idsM.add(mark.id);return {id:mark.id,page:mark.page,x:mark.x,y:mark.y,w:mark.w,h:mark.h,...V7Mark.appearance(mark)};
   });
   return {id:raw.id,entries,marks,lastPage:Number.isInteger(raw.lastPage)?clamp(raw.lastPage,1,100000):1,preferredMode:MODE_IDS.has(raw.preferredMode)?raw.preferredMode:'flip'};
 }
@@ -321,7 +308,7 @@ async function importDiaryFile(file){
     if(!confirm(notice))return;
     await commitImportedRecords(updated);
     if(state.readerId&&updated.some(r=>r.id===state.readerId)){
-      reading.record=await notesRead(state.readerId);
+      reading.record=await notesRead(state.readerId);V7UI.reset();
       state.page=clamp(reading.record.lastPage,1,state.pdf?.numPages||1);
       notesListRender();await renderSpread();
     }
