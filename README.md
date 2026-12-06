@@ -1,3 +1,32 @@
+# Atualização V7.8 — Página personalizável e leitura em tela cheia
+
+Pacote incremental **sem imagens**, destinado à raiz do repositório com a V7.7 já instalada. Substitua os seis arquivos homônimos. Não remova os demais arquivos nem limpe o IndexedDB. A V7.6 e V7.7 são preservadas; se o site estiver em V7.5 ou V7.6, aplique primeiro o ZIP da V7.7.
+
+## Alterações V7.8
+
+- **Nova página:** selecione branca, quadriculada, pontilhada ou pautada. Escolha de 1 a 100 quadrinhos por eixo, 1 a 100 pontos por eixo ou 1 a 100 linhas. A prévia utiliza a mesma geometria do PDF. As células podem ser retangulares quando as quantidades e a proporção da folha não coincidirem. Formatos A4 vertical, A4 horizontal e 16:9 continuam disponíveis para criação.
+- **Editar a página atual:** selecione o terceiro destino, indique qual página se houver duas visíveis, configure o fundo e aplique. A dimensão original da página é mantida; textos, figuras, desenhos e notas da biblioteca são copiados para a sessão. Os documentos da galeria são preservados; salve o trabalho em Estação · Destinos. Se já estiver em uma sessão, a página é reconfigurada nela.
+- Folhas criadas na V7.8 guardam sua configuração e podem trocar o padrão sem acumular fundos. Para folhas da V7.7, há reconhecimento conservador por comparação dos comandos PDF. Se não for possível reconhecer com segurança, a folha é tratada como documento importado. Em PDFs importados, a nova malha é sobreposta de forma semitransparente, nunca apaga o conteúdo original; escolher Branca remove apenas a sobreposição adicionada pela V7.8. O arquivo original permanece disponível. A representação PDF editada pode alterar links internos ou outros recursos interativos nativos; a versão original não é sobrescrita.
+- **Tela cheia:** botão superior esquerdo OCULTAR BOTÕES / VER BOTÕES. Oculta cabeçalho, rodapé, setas e central de ferramentas; o botão permanece visível durante a leitura, sem reaparecimento automático dos demais controles. O estado é reiniciado ao sair da tela cheia. As teclas direcionais continuam disponíveis.
+- A malha auxiliar de precisão não muda: não é exportada. O padrão permanente da folha integra o PDF de trabalho e sua exportação.
+
+## Arquivos atualizados
+
+| Arquivo | Alteração |
+|---|---|
+| index.html | Versão visível V7.8 e atualização das referências de cache. |
+| estacao-v76.js | Quantidades, prévia, geração e edição de página, metadados, salvamento pela estação existente. |
+| estacao-v76.css | Layout dos campos de quantidade e prévias. |
+| adaptive.js | Controle manual em tela cheia; substitui a ocultação automática. |
+| adaptive.css | Posicionamento do botão, ocultação dos controles e aproveitamento da tela. |
+| README.md | Instruções, limitações e histórico. |
+
+## Verificação e limites
+
+Sintaxe JavaScript e integridade do ZIP verificadas. Testes isolados em Chromium: contagens da prévia, alteração de folha, preservação de marcas/notas e original, troca e remoção de sobreposição com biblioteca PDF simulada; alternância real do modo tela cheia, movimento do mouse e saída. As bibliotecas externas não estavam acessíveis para testar PDFs reais, identificação das folhas V7.7, persistência IndexedDB integral ou publicação. Valide esses fluxos no GitHub Pages. Nenhuma imagem foi alterada.
+
+---
+
 # Atualização V7.7 — Estação de Produção Multimídia e Geometria Interativa
 
 **Pacote incremental, sem imagens.** Extraia os arquivos na raiz do repositório GitHub Pages que já contém a V7.5 ou a V7.6. O ZIP é cumulativo em relação à V7.5: inclui também os quatro arquivos da V7.6 necessários para a escrita e a estação. Substitua os homônimos; não apague imagens, salas, scripts ou estilos que não estão neste ZIP. As bases IndexedDB e chaves de personalização permanecem as mesmas.

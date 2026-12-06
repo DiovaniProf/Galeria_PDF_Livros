@@ -22,3 +22,12 @@
 .reader:fullscreen.adaptive-fit.adaptive-controls-hidden .reader-header,.reader:fullscreen.adaptive-fit.adaptive-controls-hidden .reader-footer,.reader:fullscreen.adaptive-fit.adaptive-controls-hidden .page-arrow{opacity:0;pointer-events:none}
 .reader:fullscreen.adaptive-fit.notes-open .reader-main,.reader:fullscreen.adaptive-fit.highlight-active .reader-main{padding-top:80px;padding-bottom:65px}
 @media(max-width:680px){#pageLayoutBtn{display:none}}
+
+/* V7.8 — o botão fica fora das barras ocultáveis; não depende do mouse. */
+#v78FullscreenControls{display:none}
+#reader:fullscreen #v78FullscreenControls:not([hidden]){display:inline-flex;position:absolute;top:8px;left:8px;z-index:120;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;font-size:11px;font-weight:800;letter-spacing:.035em;white-space:nowrap;color:var(--text,#fff);background:var(--panel,#14283e);border:1px solid var(--accent,#e7bd65);border-radius:8px;box-shadow:0 2px 8px #0005}
+#reader:fullscreen:not(.v78-hide-controls) .reader-header{padding-left:155px;min-height:52px}
+#reader:fullscreen.v78-hide-controls .reader-header,#reader:fullscreen.v78-hide-controls .reader-footer,#reader:fullscreen.v78-hide-controls .page-arrow,#reader:fullscreen.v78-hide-controls #highlightTools{display:none!important}
+#reader:fullscreen.v78-hide-controls .reader-main{inset:0!important;padding:0!important;gap:0!important}
+#reader:fullscreen.v78-hide-controls .extra-pages{padding-top:45px!important;padding-bottom:0!important}
+@media(max-width:680px){#reader:fullscreen:not(.v78-hide-controls) .reader-header{padding-left:7px;padding-top:49px}#reader:fullscreen #v78FullscreenControls:not([hidden]){font-size:10px;min-height:30px}}
