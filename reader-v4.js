@@ -30,7 +30,7 @@ function openReadingDB(){
   });return reading.dbPromise;
 }
 async function notesRead(id){const db=await openReadingDB();return new Promise((ok,no)=>{const r=db.transaction('anotacoes','readonly').objectStore('anotacoes').get(id);r.onsuccess=()=>ok(r.result||{id,entries:[],marks:[],lastPage:1,preferredMode:'flip'});r.onerror=()=>no(r.error)})}
-async function notesPersist(){if(!reading.record)return;reading.record.lastPage=state.page;reading.record.preferredMode=reading.mode;const db=await openReadingDB();const data=structuredClone(reading.record);return new Promise((ok,no)=>{const t=db.transaction('anotacoes','readwrite');t.objectStore('anotacoes').put(data);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function notesPersist(){if(!reading.record)return;reading.record.lastPage=state.page;reading.record.preferredMode=reading.mode;const data=structuredClone(reading.record);const db=await openReadingDB();return new Promise((ok,no)=>{const t=db.transaction('anotacoes','readwrite');t.objectStore('anotacoes').put(data);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 function notesSchedule(){clearTimeout(reading.saveTimer);reading.saveTimer=setTimeout(()=>notesPersist().catch(e=>toast('Falha ao salvar anotações: '+e.message,true)),450)}
 function modePicker(id=null){reading.pendingId=id;const grid=$('modeGrid');grid.replaceChildren();for(const mode of MODES){const b=document.createElement('button');b.type='button';b.className='mode-option'+(reading.mode===mode.id?' selected':'');b.innerHTML=`<span class="mode-icon">${mode.icon}</span><b>${mode.name}</b><small>${mode.desc}</small>`;b.onclick=()=>{reading.mode=mode.id;$('modeDialog').hidden=true;const openId=reading.pendingId;reading.pendingId=null;if(openId)loadV4Reader(openId);else if(state.pdf){if(reading.record)notesSchedule();state.zoom=1;state.page=Math.min(state.page,state.pdf.numPages);renderSpread()}};grid.append(b)}$('modeDialog').hidden=false;}
 function closeModePicker(){$('modeDialog').hidden=true;reading.pendingId=null}
@@ -39,9 +39,10 @@ async function loadV4Reader(id){
   // Carregar as anotações do livro antes da renderização.
   try{reading.record=await notesRead(id)}catch(e){reading.record={id,entries:[],marks:[],lastPage:1};toast('Não foi possível carregar registros locais.',true)}
   reading.record.preferredMode=MODES.some(m=>m.id===reading.record.preferredMode)?reading.record.preferredMode:'flip';
+  const resumePage=reading.record.lastPage||1;
   await baseOpenReader(id);
-  if(state.readerId!==id)return;
-  state.page=Math.min(Math.max(1,reading.record.lastPage||1),state.pdf.numPages);
+  if(state.readerId!==id||!state.pdf)return;
+  state.page=Math.min(Math.max(1,resumePage),state.pdf.numPages);
   $('notesPage').max=state.pdf.numPages;$('notesBookLabel').textContent=state.readerBook.title;
   $('reader').classList.toggle('notes-open',reading.notesOpen);
   $('readingNotes').hidden=!reading.notesOpen;
@@ -139,8 +140,8 @@ async function renderExtra(){
   }catch(e){console.error(e);toast('Erro ao renderizar páginas: '+(e?.message||String(e)).slice(0,170),true)}finally{if(token===reading.extraToken)$('loadingReader').hidden=true}
   notesSchedule();
 }
-function notesListRender(){const area=$('notesList');area.replaceChildren();const items=(reading.record?.entries||[]).slice().sort((a,b)=>a.page-b.page);$('notesCount').textContent=items.length+' registro(s)';for(const n of items){const box=document.createElement('div');box.className='note-entry';const top=document.createElement('div');top.className='note-entry-top';const title=document.createElement('b');title.textContent='Página '+n.page;const actions=document.createElement('div');const go=document.createElement('button');go.type='button';go.textContent='Ir';go.onclick=()=>{state.page=n.page;renderSpread()};const del=document.createElement('button');del.type='button';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir esta anotação?')){reading.record.entries=reading.record.entries.filter(x=>x.id!==n.id);notesSchedule();notesListRender()}};actions.append(go,del);top.append(title,actions);const text=document.createElement('p');text.textContent=n.text;box.append(top,text);area.append(box)}}
-function saveNote(){const text=$('notesText').value.trim();if(!text){toast('Escreva sua anotação antes de salvar.',true);return;}const page=Math.max(1,Math.min(state.pdf.numPages,Math.floor(Number($('notesPage').value)||state.page)));reading.record.entries.push({id:uid(),page,text,date:new Date().toISOString()});$('notesText').value='';notesSchedule();notesListRender();toast('Anotação salva para a página '+page)}
+function notesListRender(){const area=$('notesList');area.replaceChildren();const items=(reading.record?.entries||[]).slice().sort((a,b)=>a.page-b.page);$('notesCount').textContent=items.length+' registro(s)';for(const n of items){const box=document.createElement('div');box.className='note-entry';const top=document.createElement('div');top.className='note-entry-top';const title=document.createElement('b');title.textContent='Página '+n.page+(n.kind?' · '+n.kind:'');const actions=document.createElement('div');const go=document.createElement('button');go.type='button';go.textContent='Ir';go.onclick=()=>{state.page=n.page;renderSpread()};const del=document.createElement('button');del.type='button';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir esta anotação?')){reading.record.entries=reading.record.entries.filter(x=>x.id!==n.id);notesSchedule();notesListRender()}};actions.append(go,del);top.append(title,actions);const text=document.createElement('p');text.textContent=n.text;box.append(top,text);area.append(box)}}
+function saveNote(){const text=$('notesText').value.trim();if(!text){toast('Escreva sua anotação antes de salvar.',true);return;}const page=Math.max(1,Math.min(state.pdf.numPages,Math.floor(Number($('notesPage').value)||state.page)));reading.record.entries.push({id:uid(),page,text,kind:$('noteKind')?.value||'Registro livre',date:new Date().toISOString()});$('notesText').value='';notesSchedule();notesListRender();toast('Anotação salva para a página '+page)}
 function changeNotes(){reading.notesOpen=!reading.notesOpen;updateToolbar();if(state.pdf)renderSpread()}
 function changeMarking(value){reading.marking=typeof value==='boolean'?value:!reading.marking;updateToolbar()}
 function safePdfText(t){return String(t).replace(/[\u0000-\u001f]/g,' ').replace(/[\u{10000}-\u{10ffff}]/gu,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[—–]/g,'-').replace(/[^\u0020-\u00ff]/g,'?')}
@@ -221,7 +222,7 @@ function validateDiaryRecord(raw){
   const entries=raw.entries.map(entry=>{
     if(!isObj(entry)||typeof entry.id!=='string'||!entry.id||entry.id.length>200||idsE.has(entry.id)||typeof entry.text!=='string'||entry.text.length>20000||!Number.isInteger(entry.page)||entry.page<1||entry.page>100000)throw Error('Anotação inválida ou repetida.');
     idsE.add(entry.id);
-    return {id:entry.id,page:entry.page,text:entry.text,date:typeof entry.date==='string'&&entry.date.length<60?entry.date:''};
+    return {id:entry.id,page:entry.page,text:entry.text,kind:['Aprendizagem','Questionamento','Reflexão crítica','Conexão interdisciplinar','Síntese pessoal','Registro livre'].includes(entry.kind)?entry.kind:'Registro livre',date:typeof entry.date==='string'&&entry.date.length<60?entry.date:''};
   });
   const marks=raw.marks.map(mark=>{
     if(!isObj(mark)||typeof mark.id!=='string'||!mark.id||mark.id.length>200||idsM.has(mark.id)||!Number.isInteger(mark.page)||mark.page<1||mark.page>100000)throw Error('Destaque inválido ou repetido.');

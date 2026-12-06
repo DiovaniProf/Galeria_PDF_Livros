@@ -1,3 +1,40 @@
+# Biblioteca Digital Imersiva — V6.0 Multiverse Edition
+
+## Publicação no GitHub Pages
+1. Extraia o ZIP. Todos os arquivos estão na raiz, sem subpastas.
+2. Envie todos os arquivos para a raiz do repositório GitHub (substitua os antigos).
+3. Em Settings > Pages, mantenha a publicação da branch e da pasta raiz já configuradas.
+4. Abra o endereço publicado e atualize com Ctrl+F5. Não limpe os dados do site.
+
+## Portal e seis universos
+O portal inicial possui seis cartões em duas colunas e três linhas, com imagens JPG 1920 × 1080 (16:9). Em cada cartão, clique para entrar. A última identidade escolhida fica realçada no próximo acesso.
+- 01 Knowledge Universe — jovem moderno.
+- 02 Blue Infinity — adulto moderno.
+- 03 Oxford Imperial — adulto clássico.
+- 04 Quantum Quest — jovem futurístico gamificado.
+- 05 Wonder World — infantojuvenil.
+- 06 Horizon — neutro, para todos os públicos; biblioteca clara e contemporânea.
+
+As imagens originais escolhidas foram enquadradas em 16:9 por corte central quando necessário, sem distorção. O botão Estética permite trocar o universo, voltar ao portal, escolher modo panorâmico/imersivo/concentração e ajustar intensidade/desfoque. A preferência estética é local. As fontes remotas têm alternativas de sistema.
+
+## Cinco ambientes integrados
+- Acervo: galeria, filtros, busca, capas, retomada de leitura.
+- Leitor: seleção de livros, seis modos originais de leitura, modo Foco, destaques, notas e exportação.
+- Diário: registros associados aos livros e páginas, busca, filtro por categoria, contagem e backup JSON. As novas categorias são opcionais e os registros antigos aparecem como Registro livre. As quatro cores existentes de destaque têm sugestões de finalidade pedagógica.
+- Estúdio: cadastro e edição dos PDFs e capas, mantendo as funcionalidades originais.
+- Portfólio: indicadores locais e geração de portfólio por livro, com exportação PDF/DOCX ou cópia PDF na biblioteca, pelo gerador original.
+
+## Compatibilidade e limites
+O projeto usa HTML, CSS e JavaScript (não Java). O nome do banco IndexedDB, a versão 2 e os stores livros/anotacoes foram mantidos. Para conservar o acervo anterior, publique no MESMO endereço/origem e navegador. Não há contas de usuários, compartilhamento de livros ou sincronização remota. Faça backup dos diários antes de atualizar; o backup JSON não inclui PDFs nem capas. Os arquivos JPG estão locais, mas o leitor e as exportações dependem das bibliotecas PDF.js, pdf-lib e docx carregadas de CDN, como na versão anterior.
+
+A estética gamificada não implementa ranking ou sistema de pontos. As contagens são registros locais reais, não exemplos. O portfólio continua sendo gerado por livro, não como compilação multivolume.
+
+Validação: sintaxe JavaScript, estrutura HTML, arquivos locais e dimensões de imagens conferidos. O navegador de teste bloqueou a abertura da página por política do ambiente, portanto ainda é necessário validar a renderização, o folhear, as anotações e as exportações no GitHub Pages.
+
+---
+
+## Histórico preservado da V5.3 e versões anteriores
+
 # Biblioteca Digital Imersiva — V5.3 (correção definitiva do erro replaceWith)
 
 Corrige a causa demonstrada no erro `Failed to execute 'replaceWith' on 'Element': The new child element contains the parent`. O canvas da página agora é retirado do DOM antes de ser anexado à moldura de destaques. A alteração mantém a anotação e os seis modos de leitura.

@@ -4,7 +4,7 @@
  const dlg=$('copiesDialog'), status=$('copiesStatus'), go=$('copiesGenerate');
  const filename=s=>String(s||'livro').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').slice(0,80);
  const cleanText=s=>String(s||'').replace(/[\r\t]+/g,' ').replace(/[\u0000-\u001f]/g,' ').trim();
- const notes=()=>[...(reading.record?.entries||[])].sort((a,b)=>a.page-b.page||String(a.date||'').localeCompare(String(b.date||'')));
+ const notes=()=>[...(reading.record?.entries||[])].map(n=>({...n,text:n.kind&&n.kind!=='Registro livre'?n.kind+': '+n.text:n.text})).sort((a,b)=>a.page-b.page||String(a.date||'').localeCompare(String(b.date||'')));
  const marks=()=>[...(reading.record?.marks||[])].sort((a,b)=>a.page-b.page||a.y-b.y);
  const setStatus=m=>{status.textContent=m};
  const recordSnapshot=()=>({notes:notes(),marks:marks(),book:state.readerBook,pdf:state.pdf});
