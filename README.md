@@ -1,3 +1,65 @@
+# V10.4 — Premium High Contrast | Oxford Imperial
+
+Pacote cumulativo sobre V10.2 e compatível com V10.3. Substitua index.html, themes.js, themes.css e infinite-worlds.css. Dez paletas revistas; cinco originais. Oxford Imperial: #151515 preto carvão, #503522 madeira nobre, #D8B675 dourado luminoso, #F4EFE5 marfim. Tons funcionais de contraste derivados da paleta. Imagens existentes não são recoloridas. Nenhuma alteração de dados, geometria ou recursos de leitura.
+
+# V10.2 — Formatos editoriais e Espaço Leitura independente
+
+Atualização cumulativa para GitHub Pages, preservando V10.0 e V10.1. Extraia os 12 arquivos na raiz do repositório. Nenhuma imagem foi incluída; mantenha os 15 fundos e as 9 salas já instalados. Não exclua arquivos restantes nem limpe IndexedDB/localStorage.
+
+## Cadastro e galeria
+
+| Formato | Finalidade | Capa recomendada | Colunas em computadores |
+|---|---|---|---|
+| A4 — Acadêmico | Apostilas, pesquisas e materiais didáticos | 1680 × 2376 px | 4 |
+| 2:3 — Editorial | Livros e publicações tradicionais | 1200 × 1800 px | 4 |
+| 16:9 — Multimídia | Apresentações e materiais multimídia | 1920 × 1080 px | 3 |
+| 9:16 — Mobile | Leitura em dispositivos móveis | 1080 × 1920 px | 4 |
+
+O filtro, o cadastro e os títulos das seções utilizam os mesmos nomes. O valor salvo de cada formato não mudou: os antigos livros em 9:16 continuam disponíveis, agora identificados como Mobile. A escolha de capa não redimensiona as páginas do PDF. A prévia 3D da V10.1 permanece disponível.
+
+## Refúgios do Saber
+
+- Na primeira abertura do Espaço Leitura, salva-se a sala do universo visual ativo, por meio de uma chave local independente (`bdi-v102-reading-room`). Trocar o universo depois não troca a sala. Se a sala correspondente ainda não existir, é possível escolher uma das nove disponíveis.
+- O botão Alterar ambiente de leitura, disponível no acervo, na janela da sala, nas configurações de estética e no ponto interativo da janela, abre o catálogo. Selecione uma miniatura e pressione Selecionar sala. Restaurar sala do universo visual atual associa novamente a sala ao universo ativo naquele momento, sem vincular mudanças futuras.
+- Tela cheia: o cenário aparece sozinho, com proporção 16:9, sem recorte; podem existir faixas pretas em telas de outras proporções. A API de tela cheia é usada quando disponível e há alternativa de janela imersiva ocupando a área do navegador. Os nove objetos continuam interativos. Os sinais + ficam ocultos inicialmente; H alterna os sinais. Mova o mouse ou toque na tela para revelar os controles temporários. Esc retorna à janela da sala; também há botão Sair da tela cheia. A escolha da sala não modifica o tema da biblioteca nem os dados dos livros.
+
+## Arquivos e validação
+
+Alterados nesta etapa: index.html, app.js, editorial-v101.css, espaco-leitura.js, espaco-leitura.css e README.md. Incluídos cumulativamente sem nova alteração: adaptive.js, adaptive.css, reader-v4.js, annotations-v7.js, annotations-v7.css, estacao-v76.js.
+
+Validação: sintaxe JavaScript, referências HTML e ZIP; teste isolado em Chromium com HTML/CSS/JS e imagens de sala reais carregados diretamente, armazenamento local simulado e dependências externas omitidas. Testados: seleção inicial, escolha independente, mudança de universo, restauração, tela cheia nativa, proporção 16:9, H, Esc e seleção Mobile na prévia. A navegação HTTP local foi bloqueada pelo ambiente; a persistência real após recarregar, publicação GitHub Pages e leitura/exportação de PDF real não foram testadas nesta etapa. Não houve alterações nos mecanismos de PDF ou anotações.
+
+---
+
+# V10.0 — Edição avançada e navegação inteligente
+
+Atualização incremental da V7.8. Extraia somente estes nove arquivos para a raiz do repositório, substitua os homônimos e faça o commit. Não exclua os demais arquivos ou as 24 imagens existentes. Não limpe o armazenamento do navegador. A versão anterior precisa estar instalada.
+
+## Uso
+- No leitor, use +/− para ampliar ou reduzir (50–300% em relação ao ajuste escolhido). Largura e Altura ajustam a página ao eixo desejado; 100% restaura o ajuste integral. Quando necessário, as barras horizontal e vertical aparecem automaticamente; Shift + roda do mouse rola horizontalmente e Ctrl + roda altera o zoom na área de leitura. Também funciona em tela cheia com OCULTAR BOTÕES; VER BOTÕES recupera os controles. Nas miniaturas, abra uma página para aplicar zoom.
+- Na central de 24 ferramentas, selecione Caixa de texto, clique e arraste na página e solte para abrir o editor. Escolha o conteúdo, formatação e aplique. Teclado virtual funciona como na V7.6.
+- Em edição, clique sobre uma caixa com Selecionar (ou Caixa de texto) para abrir “Qual ação você deseja realizar?”. Edite, mova (escolha Mover e arraste), redimensione pelas oito alças, duplique, gire pela alça superior, traga para frente, envie para trás, bloqueie/desbloqueie ou exclua. As operações são registradas no histórico de desfazer/refazer. As alças não são exportadas.
+- Formatação: cinco fontes, tamanho relativo à página, estilos negrito/itálico/sublinhado/tachado; alinhamento à esquerda, centro, direita, justificado; espaçamento entre linhas (1–3); margem interna (0–2 vezes o tamanho da fonte); lista por parágrafo com marcadores ou números; alinhamento vertical superior, central ou inferior; cor de texto, fundo e borda independentes; opacidade do fundo, espessura de contorno e altura automática. A formatação é por caixa, não por trecho selecionado. A altura automática respeita o limite da página: se o conteúdo exceder o espaço, o texto continua disponível no editor. O PDF anotado usa uma representação gráfica das caixas; elas continuam editáveis nos registros da biblioteca.
+- Os recursos anteriores, formatos de importação, fundos de página, precisão geométrica e destinos Galeria/Portfólio permanecem. O Google Drive continua dependente de configuração OAuth; as limitações de conversão de Office permanecem.
+
+## Arquivos alterados
+- index.html: versão 10.0 e invalidação de cache dos módulos.
+- app.js: dimensões reais do livro no zoom e gestos de navegação.
+- adaptive.js: controles de ajuste e rolagem.
+- adaptive.css: área de rolagem nos dois eixos e layout em tela cheia.
+- reader-v4.js: zoom no modo contínuo e restauração do ajuste padrão.
+- annotations-v7.js: caixa por arraste, menu contextual, alças, bloqueio e histórico.
+- annotations-v7.css: aparência do menu e alças.
+- estacao-v76.js: propriedades avançadas de texto, editor, renderização e exportação, glossário.
+- README.md: documentação.
+
+## Testes efetuados
+Sintaxe JavaScript, integridade do pacote, inicialização da interface com os scripts do projeto em Chromium (PDF simulado), tela cheia real a 1100 × 760, rolagem nos dois eixos inclusive com controles ocultos; arraste para criar texto, edição, estilos, oito alças, redimensionamento, rotação, duplicação, movimentação, exclusão, desfazer/refazer e bloqueio. A chamada de exportação foi testada com canvas real e backend PDF simulado. Não foram validados neste ambiente PDFs reais, fidelidade da exportação, armazenamento após reabertura em GitHub Pages nem integração OAuth. Recomenda-se testar em uma cópia de um material antes de utilizar em produções definitivas.
+
+---
+
+## Documentação histórica (versões anteriores)
+
 # Atualização V7.8 — Página personalizável e leitura em tela cheia
 
 Pacote incremental **sem imagens**, destinado à raiz do repositório com a V7.7 já instalada. Substitua os seis arquivos homônimos. Não remova os demais arquivos nem limpe o IndexedDB. A V7.6 e V7.7 são preservadas; se o site estiver em V7.5 ou V7.6, aplique primeiro o ZIP da V7.7.
@@ -262,3 +324,17 @@ Ao abrir a caixa de ferramentas, o painel ocupa toda a área da tela. São 20 at
 
 ## Validação da entrega
 Sintaxe de todos os JavaScript e integridade ZIP verificadas. Teste isolado Chromium com HTML/CSS/JS reais (sem carregar dependências externas): 20 atalhos, 20 entradas do glossário, painel 1440 × 900, abertura e fechamento do glossário, inserção de texto com teclado virtual, desfazer/refazer e seletor de importação. A política do navegador de teste bloqueou navegação a arquivos locais; importação e exportação de PDFs reais, conversões Office, persistência real de blobs e autorização Drive precisam ser validadas no GitHub Pages. Não foram fornecidas credenciais OAuth. Não há garantia de fidelidade de conversões Office.
+
+## V10.1 — Identidade Editorial 3D e galeria por formato
+
+Atualização cumulativa: inclui os nove arquivos da V10.0 (zoom com rolagem nos dois eixos, caixas de texto e formatação avançada) e o novo `editorial-v101.css`. Pode ser aplicada sobre V7.8 ou V10.0, sem reenviar imagens. Extraia o ZIP diretamente na raiz do repositório, substitua os arquivos existentes, inclua o novo CSS e faça commit. Não limpe o IndexedDB.
+
+- A4 (210:297): quatro por linha; padrão para novos cadastros; imagem recomendada 1680 × 2376 px.
+- 2:3: quatro por linha; 1200 × 1800 px.
+- 16:9: três por linha; 1920 × 1080 px.
+- 9:16: seção legada, quatro por linha, sem conversão dos registros anteriores.
+- Em telas estreitas, a quantidade de colunas diminui para manter a legibilidade.
+- Menu Todos os formatos, com filtro individual; busca, categoria e ordenação continuam funcionando dentro dos grupos.
+- Na edição, prévia de capa dura por transformações CSS 3D, com lombada, contracapa, bordas e bloco de páginas. Imagem aplicada à face frontal por encaixe integral (sem corte). A4 e 2:3 têm largura nominal de 280 px; 16:9, 420 px; dimensões responsivas. Galeria mantém a visão frontal.
+- O formato da capa é um metadado; não redimensiona o PDF. Livros antigos mantêm o formato registrado e podem ser reclassificados em Editar livro sem substituir o documento.
+- Validação desta atualização: sintaxe JavaScript e estrutura do pacote. O ambiente bloqueou navegação do navegador de teste; aparência final, gravação de dados e integração no GitHub Pages precisam de verificação no site.
