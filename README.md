@@ -401,3 +401,11 @@ O catálogo tem 12 cartões em quatro categorias, pesquisa e contador de links c
 O Gem abre em nova aba. Os materiais são enviados ao Gemini e importados de volta à biblioteca manualmente, conforme os formatos aceitos. Os prompts mestres e a criação dos Gems ficam para a etapa seguinte. Não há API de Gemini nesta versão.
 
 Validação: sintaxe JavaScript e testes de interface em Chromium isolado com armazenamento simulado, sem serviços externos. A navegação direta para a aplicação completa foi bloqueada no ambiente de testes; publicação GitHub Pages, persistência real entre sessões, acesso a Gems reais e fluxos de leitura/exportação não foram validados nesta atualização.
+
+## V11.1 — VER + no Estúdio de Criação IA
+
+Atualização incremental sobre a V11.0. Substitua `index.html`, `estudio-ia-v110.js`, `estudio-ia-v110.css` e, opcionalmente, este README na raiz do GitHub. Não substitua `gems-links.js`: os links publicados e as preferências locais existentes permanecem com a mesma chave de armazenamento.
+
+Cada um dos 12 cartões tem o botão VER +, independentemente de possuir link cadastrado. Abre uma janela informativa com título bilíngue, frase introdutória e cinco menus expansíveis (inicialmente recolhidos): produções, personalização, materiais, aplicação pedagógica e formatos. Cada seção pode ser aberta ou fechada separadamente. VOLTAR, × e Esc fecham a janela; o foco retorna ao cartão. O botão ACESSAR GEM usa a configuração existente e só é habilitado quando houver link válido. A janela acompanha as cores do universo, com texto preto em Horizon, e possui rolagem para conteúdo extenso.
+
+Os textos descrevem as capacidades planejadas dos Gems; esta atualização não cria os assistentes no Gemini nem implementa geração ou exportação de conteúdo pela biblioteca. Formatos dependem do Gem e da disponibilidade no Gemini.

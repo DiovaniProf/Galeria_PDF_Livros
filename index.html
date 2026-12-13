@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071427">
   <meta name="description" content="Biblioteca Digital Imersiva: transforme PDFs em livros folheáveis e organize sua galeria com capas personalizadas.">
-  <title>Biblioteca Digital Imersiva V11.0 | Universos do Conhecimento</title>
+  <title>Biblioteca Digital Imersiva V11.1 | Universos do Conhecimento</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="themes.css?v=10.5">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -28,20 +28,20 @@
   <link rel="stylesheet" href="editorial-v101.css?v=10.2">
   <link rel="stylesheet" href="espaco-criativo-v105.css?v=10.6">
   <link rel="stylesheet" href="objetos-v107.css?v=10.9">
-  <link rel="stylesheet" href="estudio-ia-v110.css?v=11.0">
+  <link rel="stylesheet" href="estudio-ia-v110.css?v=11.1">
   <script defer src="gems-links.js?v=11.0"></script>
-  <script defer src="estudio-ia-v110.js?v=11.0"></script>
+  <script defer src="estudio-ia-v110.js?v=11.1"></script>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
   <section id="universePortal" class="universe-portal" aria-labelledby="portalTitle">
- <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V11.0 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
+ <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V11.1 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
  <div class="room-portal-actions"><button class="btn btn-outline" data-room-help>Como usar o Espaço CriAtivo</button></div><div id="universeGrid" class="universe-grid"></div>
  <footer class="portal-foot">Acervo · Leitor · Diário · Estúdio · Portfólio <span>Seus registros permanecem disponíveis em todos os universos.</span></footer>
 </section>
 <div id="app" class="shell" hidden>
     <header class="topbar">
-      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V11.0 · INFINITE WORLDS</small></span></a>
+      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V11.1 · INFINITE WORLDS</small></span></a>
       <nav class="topnav" aria-label="Navegação principal">
         <button class="nav-btn active" data-view="biblioteca">Acervo</button>
         <button class="nav-btn" data-view="leitor">Leitor</button>
@@ -185,5 +185,12 @@
 <dialog id="roomDetails" class="room-small-dialog" aria-labelledby="roomDetailsTitle"><header class="room-modal-head"><h2 id="roomDetailsTitle"></h2><button data-close-room="roomDetails" aria-label="Fechar">×</button></header><div id="roomDetailsContent"></div></dialog>
 <dialog id="roomBookDialog" class="room-small-dialog" aria-labelledby="roomBookTitle"><header class="room-modal-head"><h2 id="roomBookTitle"></h2><button data-close-room="roomBookDialog" aria-label="Fechar">×</button></header><div id="roomBookList"></div></dialog>
 <dialog id="iaManager" class="ia-manager" aria-labelledby="iaManagerTitle"><form id="iaLinkForm"><header><div><div class="eyebrow">CONFIGURAÇÃO DO CATÁLOGO</div><h2 id="iaManagerTitle">Gerenciar links dos Gems</h2></div><button class="btn btn-outline" id="iaClose" type="button" aria-label="Fechar">×</button></header><p>Insira o link compartilhável de cada Gem. Os campos vazios permanecem indisponíveis. Apenas endereços HTTPS do Gemini são aceitos.</p><div id="iaLinkFields"></div><div class="ia-manager-note">Salvar neste navegador afeta somente este dispositivo. Para disponibilizar os links a todos os visitantes, exporte <code>gems-links.js</code> e substitua esse arquivo na raiz do GitHub. O acesso ao Gem dependerá das permissões de compartilhamento no Gemini.</div><p id="iaStatus" role="status" aria-live="polite"></p><footer><button type="button" class="btn btn-outline" id="iaReset">Usar links do site</button><button type="button" class="btn btn-outline" id="iaExport">Exportar para GitHub</button><button type="submit" class="btn btn-primary">Salvar neste navegador</button></footer></form></dialog>
+<dialog id="iaInfo" class="ia-info" aria-labelledby="iaInfoTitle" aria-describedby="iaInfoIntro">
+  <header class="ia-info-head"><span id="iaInfoIcon" class="ia-info-emblem" aria-hidden="true"></span><div class="ia-info-heading"><h2 id="iaInfoTitle"></h2><p id="iaInfoEnglish"></p></div><button id="iaInfoClose" class="ia-info-close" type="button" aria-label="Fechar informações">×</button></header>
+  <p id="iaInfoIntro" class="ia-info-intro"></p>
+  <div id="iaInfoSections" class="ia-info-sections"></div>
+  <p class="ia-info-note">Recursos previstos para o Gem especializado. Os formatos e a execução dependerão da configuração e dos recursos disponíveis no Gemini.</p>
+  <footer class="ia-info-footer"><div class="ia-info-actions"><button id="iaInfoBack" type="button" class="ia-more">VOLTAR</button><div id="iaInfoAccess"></div></div><p id="iaInfoStatus" class="ia-info-status"></p></footer>
+</dialog>
 </body>
 </html>
