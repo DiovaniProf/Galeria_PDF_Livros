@@ -1,17 +1,17 @@
 /* V7.5 — Espaço Leitura. Dados locais, sem modificar os bancos existentes. */
 'use strict';
 (()=>{
- const {all,current,select}=window.BDIThemes;
+ const {all,current}=window.BDIThemes;
  const points=[
- ['Estante','Acervo','biblioteca',9,37,14,46],
- ['Quadro esquerdo','Estúdio de criação','gerador',30,32,16,29],
- ['Quadro central','Diário de aprendizagem','diario',52,32,27,29],
- ['Quadro direito','Portfólio de produções','portfolio',77,32,16,29],
- ['Sofá central','Continuar leitura','leitor',51,61,40,15],
- ['Mesa central','Caixa de ferramentas','tools',50,79,31,17],
- ['Janela','Alterar ambiente e estética','appearance',94,32,11,45],
- ['Poltrona esquerda','Favoritos','favorites',14,73,21,23],
- ['Poltrona direita','Histórico de leitura','history',86,73,21,23]];
+ ['Estante','Acervo','biblioteca',9,32,16,49],
+ ['Quadro esquerdo','Estúdio de criação','gerador',28.5,32,15,26],
+ ['Quadro central','Diário de aprendizagem','diario',50,32,24,26],
+ ['Quadro direito','Portfólio de produções','portfolio',72,32,15,26],
+ ['Sofá central','Continuar leitura','leitor',50,62,42,20],
+ ['Mesa central','Caixa de ferramentas','tools',50,83,36,13],
+ ['Janela','Alterar Espaço CriAtivo','appearance',92,34,15,44],
+ ['Poltrona esquerda','Favoritos','favorites',13,76,19,26],
+ ['Poltrona direita','Histórico de leitura','history',87,76,19,26]];
  const available=()=>all.filter(t=>t.room).length;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
  const btn=(label,fn,cls='room-action')=>{const b=el('button',label,cls);b.type='button';b.onclick=fn;return b};
@@ -21,11 +21,34 @@
  let fav=new Set((()=>{const a=safeGet('bdi-v75-favorites',[]);return Array.isArray(a)?a:[]})());
  let history=(()=>{const a=safeGet('bdi-v75-history',[]);return Array.isArray(a)?a.filter(r=>r&&typeof r.id==='string'&&Number.isFinite(r.time)):[]})();
  let labels=true,bookToken=0;
+ const roomKey='bdi-v102-reading-room';
+ let roomId=safeGet(roomKey,null);
+ if(!all.some(t=>t.id===roomId))roomId=null;
+ const roomTheme=()=>all.find(t=>t.id===roomId)||current();
+ function rememberRoom(id){roomId=id;safeSet(roomKey,id);updateRoomHome()}
+ function updateRoomHome(){const t=roomTheme();$('roomHomeStatus').textContent=t.room?`Espaço CriAtivo · ${t.name}`:`Imagem indisponível · ${t.name}`;$('roomOpenHome').textContent=t.room?'Entrar na sala':'Ver disponibilidade'}
+ const stage=$('roomStage'),fsControls=$('roomImmersiveControls');
+ let immersive=false,normalLabels=true,hideTimer=0,entering=false;
+ function applyLabels(value){labels=value;stage.classList.toggle('room-labels-off',!labels);$('roomLabels').textContent=labels?'Ocultar atalhos':'Mostrar atalhos';$('roomLabels').setAttribute('aria-pressed',String(labels));$('roomFsPoints').textContent=labels?'Ocultar pontos':'Mostrar pontos';$('roomFsPoints').setAttribute('aria-pressed',String(labels))}
+ function revealControls(){if(!immersive)return;stage.classList.add('room-controls-visible');clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!fsControls.contains(document.activeElement))stage.classList.remove('room-controls-visible')},2300)}
+ function finishImmersive(){if(!immersive)return;immersive=false;clearTimeout(hideTimer);dlg.classList.remove('room-immersive');stage.classList.remove('room-controls-visible');applyLabels(normalLabels)}
+ async function leaveImmersive(){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch{}}finishImmersive()}
+ async function enterImmersive(){if(immersive||entering||stage.hidden||!dlg.open)return;entering=true;normalLabels=labels;immersive=true;dlg.classList.add('room-immersive');applyLabels(false);stage.classList.remove('room-controls-visible');try{if(stage.requestFullscreen)await stage.requestFullscreen()}catch{/* fallback: the modal itself fills the viewport */}finally{entering=false}}
+ document.addEventListener('fullscreenchange',()=>{if(immersive&&!entering&&document.fullscreenElement!==stage)finishImmersive()});
+ stage.addEventListener('pointermove',revealControls);stage.addEventListener('pointerdown',revealControls);stage.addEventListener('focusin',revealControls);stage.addEventListener('focusout',()=>{if(immersive)revealControls()});
+ dlg.addEventListener('cancel',e=>{if(immersive){e.preventDefault();void leaveImmersive()}});
+ dlg.addEventListener('close',()=>{if(immersive)void leaveImmersive()});
+ document.addEventListener('keydown',e=>{if(!immersive)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();void leaveImmersive()}else if(e.key.toLowerCase()==='h'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();applyLabels(!labels)}},true);
+ $('roomFullscreen').onclick=enterImmersive;$('roomFsExit').onclick=leaveImmersive;$('roomFsPoints').onclick=()=>{applyLabels(!labels);revealControls()};
+ $('roomFsChoose').onclick=async()=>{await leaveImmersive();showDetails('rooms')};
+ $('roomChoose').onclick=()=>showDetails('rooms');
+ $('roomHomeChoose').onclick=()=>{showRoom();showDetails('rooms')};
+ $('appearanceRoomChoose').onclick=()=>{$('appearanceDialog').close();showRoom();showDetails('rooms')};
  function stamp(id){history=[{id,time:Date.now()},...history.filter(h=>h.id!==id)].slice(0,300);safeSet('bdi-v75-history',history)}
  const oldLoad=loadV4Reader;loadV4Reader=async function(id){await oldLoad(id);if(state.readerId===id&&state.pdf&&!id.startsWith("estacao-temp-"))stamp(id)};
- function closeRoom(){if(dlg.open)dlg.close()}
+ function closeRoom(){if(immersive)void leaveImmersive();if(dlg.open)dlg.close()}
  function navigateView(v){closeRoom();if(v==='gerador')startNew();else switchView(v)}
- function act(key){if(key==='appearance'){closeRoom();$('appearanceDialog').showModal();return}if(['favorites','history','tools','leitor'].includes(key)){closeRoom();showBooks(key);return}navigateView(key)}
+ async function act(key){if(immersive)await leaveImmersive();if(key==='appearance'){showDetails('rooms');return}if(['favorites','history','tools','leitor'].includes(key)){closeRoom();showBooks(key);return}navigateView(key)}
  function toggleFavorite(id){if(fav.has(id))fav.delete(id);else fav.add(id);safeSet('bdi-v75-favorites',[...fav])}
  async function readNow(id,editing=false){bookDlg.close();try{const record=await notesRead(id);reading.mode=MODES.some(m=>m.id===record.preferredMode)?record.preferredMode:'flip';await loadV4Reader(id);if(editing&&state.readerId===id&&state.pdf)changeMarking(true)}catch(e){toast('Não foi possível abrir o livro: '+e.message,true)}}
  async function showBooks(kind){const token=++bookToken;const list=$('roomBookList');$('roomBookTitle').textContent={favorites:'Favoritos',history:'Histórico de leitura',tools:'Caixa de ferramentas — selecione um material',leitor:'Iniciar ou continuar leitura'}[kind];list.replaceChildren(el('p','Carregando acervo…'));if(!bookDlg.open)bookDlg.showModal();let records=[];try{records=await listStoredDiaries()}catch{}if(token!==bookToken||!bookDlg.open)return;const byId=new Map(records.map(r=>[r.id,r]));const byHistory=new Map(history.map(h=>[h.id,h.time]));const books=state.books.slice();
@@ -39,15 +62,16 @@
  function makePoint(p,i){const b=btn(String(i+1).padStart(2,'0')+' · '+p[1],()=>act(p[2]),'room-hotspot');b.style.cssText=`--x:${p[3]}%;--y:${p[4]}%;--w:${p[5]}%;--h:${p[6]}%`;b.setAttribute('aria-label',`${p[0]} — ${p[1]}`);b.title=p[0]+' — '+p[1];return b}
  $('roomHotspots').replaceChildren(...points.map(makePoint));$('roomShortcuts').replaceChildren(...points.map((p,i)=>btn(`${String(i+1).padStart(2,'0')} · ${p[1]}`,()=>act(p[2]))));
  $('roomHelpMap').replaceChildren(...points.map((p,i)=>{const r=el('div',null,'room-map-row');r.append(el('b',String(i+1).padStart(2,'0')+' — '+p[0]),el('span',p[1]));return r}));
- function setRoom(){const t=current();$('roomTitle').textContent=t.name+' · '+t.english;$('roomSubtitle').textContent=t.audience;$('roomCounter').textContent=`${available()} de ${all.length} salas disponíveis`;$('roomStage').hidden=!t.room;$('roomUnavailable').hidden=!!t.room;$('roomShortcuts').hidden=!t.room;$('roomLabels').hidden=!t.room;if(t.room){const im=$('roomImage');if(im.getAttribute('src')!==t.room)im.src=t.room;im.alt='Sala de leitura '+t.name}else $('roomImage').removeAttribute('src')}
+ const framePositions=[[[27.0, 32.97, 14.2, 27.59], [50.0, 32.97, 29.73, 27.59], [72.97, 32.97, 14.26, 27.59]], [[28.82, 31.68, 15.78, 28.88], [50.33, 31.68, 25.18, 28.88], [71.78, 31.68, 15.9, 28.88]], [[29.19, 31.3, 16.26, 28.77], [50.15, 31.3, 23.48, 28.77], [71.24, 31.3, 16.5, 28.77]], [[28.61, 31.73, 15.35, 28.56], [50.15, 31.73, 25.91, 28.56], [72.0, 31.73, 16.2, 28.56]], [[27.91, 31.84, 16.5, 27.91], [50.15, 31.84, 25.91, 27.91], [72.45, 31.84, 16.75, 27.91]], [[27.25, 34.81, 14.44, 29.96], [49.91, 34.81, 29.43, 29.96], [72.72, 34.81, 14.5, 29.96]], [[28.0, 31.41, 15.72, 28.99], [50.36, 31.41, 27.06, 28.99], [72.39, 31.41, 15.05, 28.99]], [[28.52, 32.22, 15.66, 29.31], [50.27, 32.22, 26.15, 29.31], [72.15, 32.22, 15.9, 29.31]], [[28.67, 31.57, 16.93, 28.66], [50.12, 31.57, 24.27, 28.66], [71.69, 31.57, 17.17, 28.66]], [[29.04, 32.11, 16.93, 29.09], [50.27, 32.11, 23.85, 29.09], [71.48, 32.11, 16.75, 29.09]], [[28.34, 32.22, 16.87, 29.74], [50.49, 32.22, 26.21, 29.74], [72.72, 32.22, 17.17, 29.74]], [[28.06, 32.06, 15.72, 30.28], [50.0, 32.06, 26.33, 30.28], [72.36, 32.06, 16.69, 30.28]], [[28.09, 32.44, 15.66, 29.96], [50.58, 32.44, 27.61, 29.96], [72.97, 32.44, 15.47, 29.96]], [[27.31, 31.52, 15.17, 28.56], [50.55, 31.52, 29.61, 28.56], [74.0, 31.52, 15.59, 28.56]], [[28.73, 32.06, 18.51, 29.2], [50.33, 32.06, 22.63, 29.2], [72.03, 32.06, 18.69, 29.2]]];
+ function setRoom(){const t=roomTheme();const frames=framePositions[all.indexOf(t)];if(frames)frames.forEach((v,i)=>{const b=$("roomHotspots").children[i+1];["x","y","w","h"].forEach((key,j)=>b.style.setProperty("--"+key,v[j]+"%"))});$('roomTitle').textContent=t.name+' · '+t.english;$('roomSubtitle').textContent=t.audience;$('roomCounter').textContent=`${available()} de ${all.length} salas disponíveis`;$('roomStage').hidden=!t.room;$('roomUnavailable').hidden=!!t.room;$('roomShortcuts').hidden=!t.room;$('roomLabels').hidden=!t.room;$('roomFullscreen').hidden=!t.room;for(let i=0;i<4;i++)dlg.style.setProperty('--room-p'+(i+1),t.palette[i]);if(t.room){const im=$('roomImage');if(im.getAttribute('src')!==t.room)im.src=t.room;im.alt='Sala de leitura '+t.name}else $('roomImage').removeAttribute('src')}
  function showRoom(){setRoom();if(!dlg.open)dlg.showModal()}
- $('roomImage').onerror=()=>{$('roomStage').hidden=true;$('roomUnavailable').hidden=false;$('roomShortcuts').hidden=true;$('roomLabels').hidden=true};
+ $('roomImage').onerror=()=>{$('roomStage').hidden=true;$('roomUnavailable').hidden=false;$('roomShortcuts').hidden=true;$('roomLabels').hidden=true;$('roomFullscreen').hidden=true;if(immersive)void leaveImmersive()};
  $('roomClose').onclick=closeRoom;$('roomOpenHome').onclick=showRoom;$('roomOpenHeader').onclick=showRoom;$('roomOther').onclick=()=>showDetails('rooms');
- $('roomLabels').onclick=()=>{labels=!labels;$('roomStage').classList.toggle('room-labels-off',!labels);$('roomLabels').textContent=labels?'Ocultar atalhos':'Mostrar atalhos';$('roomLabels').setAttribute('aria-pressed',String(labels))};
+ $('roomLabels').onclick=()=>applyLabels(!labels);
  document.querySelectorAll('[data-room-help]').forEach(b=>b.onclick=()=>{if(!help.open)help.showModal()});document.querySelectorAll('[data-close-room]').forEach(b=>b.onclick=()=>$(b.dataset.closeRoom).close());
- const metrics=[['15 temas','15 universos originais para planos de fundo de bibliotecas temáticas.','themes'],['15 salas imersivas',`${available()} disponíveis · ${all.length-available()} em preparação. Ambientes de produção, organização e aprendizagem.`, 'rooms'],['90 combinações de personalização','15 temas visuais × 6 nomes de atribuição às ferramentas de edição.','combinations']];
+ const metrics=[['15 temas','15 cenários panorâmicos e fundos fixos.','themes'],['15 salas imersivas',`${available()} ambientes de produção, organização e aprendizagem.`, 'rooms'],['90 combinações de personalização','15 temas visuais × 6 nomes de atribuição às ferramentas de edição.','combinations']];
  $('roomPatrimony').replaceChildren(...metrics.map(([title,desc,key])=>{const box=el('article',null,'room-metric');box.append(el('strong',title),el('p',desc),btn('Ver detalhes',()=>showDetails(key)));return box}));
- function showDetails(kind){const area=$('roomDetailsContent');area.replaceChildren();$('roomDetailsTitle').textContent={themes:'15 universos originais',rooms:'15 salas imersivas',combinations:'90 combinações de personalização'}[kind];if(kind==='combinations'){area.append(el('p','As seis identidades são nomes alternativos da mesma central de edição. Cada nome pode ser combinado com qualquer um dos 15 universos.'));const names=[...$('toolIdentitySelect').options].map(o=>o.textContent);names.forEach(n=>area.append(el('p',n,'room-name-row')))}else{const grid=el('div',null,'room-catalog');all.forEach((t,i)=>{const a=el('article',null,'room-catalog-card');const src=kind==='themes'?t.image:t.room;if(src){const im=el('img');im.src=src;im.alt=t.name;im.loading='lazy';a.append(im)}else a.append(el('div','Em preparação','room-pending'));a.append(el('strong',`${String(i+1).padStart(2,'0')} · ${t.name}`),el('small',t.english+' · '+t.audience));const p=el('div',null,'room-palette');for(const c of t.palette){const sw=el('span');sw.style.background=c;sw.title=c;p.append(sw)}a.append(p);if(kind==='rooms'&&t.room)a.append(btn('Entrar na sala',()=>{details.close();if(help.open)help.close();if($('app').hidden){$('universeGrid').querySelector(`[data-theme-choice="${t.id}"]`).click()}else select(t.id);showRoom()}));grid.append(a)});area.append(grid)}if(!details.open)details.showModal()}
+ function showDetails(kind){const area=$('roomDetailsContent');area.replaceChildren();$('roomDetailsTitle').textContent={themes:'15 universos visuais',rooms:'Alterar Espaço CriAtivo',combinations:'90 combinações de personalização'}[kind];if(kind==='combinations'){area.append(el('p','As seis identidades são nomes alternativos da mesma central de edição. Cada nome pode ser combinado com qualquer um dos 15 universos.'));const names=[...$('toolIdentitySelect').options].map(o=>o.textContent);names.forEach(n=>area.append(el('p',n,'room-name-row')))}else{if(kind==='rooms'){const info=el('p','Escolha uma sala sem alterar o universo visual da biblioteca. Sua preferência fica guardada neste navegador.');const reset=btn('Acompanhar o universo visual atual',()=>{rememberRoom(null);details.close();if(help.open)help.close();showRoom()});area.append(info,reset)}const grid=el('div',null,'room-catalog'+(kind==='themes'?' room-catalog-panoramic':''));all.forEach((t,i)=>{const a=el('article',null,'room-catalog-card');const src=kind==='themes'?t.image:t.room;if(src){const im=el('img');im.src=src;im.alt=t.name;im.loading='lazy';a.append(im)}else a.append(el('div','Em preparação','room-pending'));a.append(el('strong',`${String(i+1).padStart(2,'0')} · ${t.name}`),el('small',t.english+' · '+t.audience));const p=el('div',null,'room-palette');for(const c of t.palette){const sw=el('span');sw.style.background=c;sw.title=c;p.append(sw)}a.append(p);if(kind==='rooms'&&t.room){const chosen=roomTheme().id===t.id;const choose=btn(chosen?'✓ Sala selecionada':'Selecionar sala',()=>{rememberRoom(t.id);details.close();if(help.open)help.close();showRoom()});choose.setAttribute('aria-pressed',String(chosen));if(chosen)a.classList.add('room-catalog-selected');a.append(choose)}grid.append(a)});area.append(grid)}if(!details.open)details.showModal()}
  const glyphs={pen:'✎',line:'╱',arrow:'↗', 'double-arrow':'↔',ellipse:'◯',rect:'▭',triangle:'△',hexagon:'⬡',marker:'▰',fill:'◩',colors:'◉',select:'⌖',erase:'◇',undo:'↶',redo:'↷',clear:'⌫'};
  const toolEntries=[['pen','Caneta livre'],['line','Linha reta'],['arrow','Seta'],['double-arrow','Seta dupla'],['ellipse','Círculo'],['rect','Retângulo'],['triangle','Triângulo'],['hexagon','Hexágono'],['marker','Marca-texto'],['fill','Preenchimento'],['colors','Cores'],['select','Selecionar'],['erase','Borracha'],['undo','Desfazer'],['redo','Refazer'],['clear','Limpar página']];
  function inputValue(id,value){const n=$(id);n.value=value;n.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -55,6 +79,6 @@
  $('roomToolGrid').replaceChildren(...toolEntries.map(([k,n])=>{const b=btn(null,()=>toolAction(k),'room-tool-card');b.dataset.roomTool=k;b.append(el('span',glyphs[k]),el('b',n));return b}));
  function syncGrid(){const active=$('v7Tool').value==='draw'?$('v7Shape').value:$('v7Tool').value;for(const b of $('roomToolGrid').children){const k=b.dataset.roomTool;b.setAttribute('aria-pressed',String(k===active||(k==='fill'&&$('v7Style').value!=='outline'&&!$('v7Style').disabled)));if(k==='undo'||k==='redo')b.disabled=$(k==='undo'?'v7Undo':'v7Redo').disabled;}}
  for(const id of ['v7Tool','v7Shape','v7Style'])$(id).addEventListener('input',syncGrid);new MutationObserver(syncGrid).observe($('v7Undo'),{attributes:true,attributeFilter:['disabled']});new MutationObserver(syncGrid).observe($('v7Redo'),{attributes:true,attributeFilter:['disabled']});
- function themeChanged(){const t=current();$('roomHomeStatus').textContent=t.room?`Sala temática disponível · ${t.name}`:`Sala em preparação · ${t.name}`;$('roomOpenHome').textContent=t.room?'Entrar na sala':'Ver disponibilidade';if(dlg.open)setRoom();$('roomThemeSwatches').replaceChildren(...t.palette.map(c=>{const b=btn('',()=>inputValue('v7Color',c.toLowerCase()),'room-swatch');b.style.background=c;b.title=c;b.setAttribute('aria-label','Cor '+c);return b}));}
+ function themeChanged(){const t=current();updateRoomHome();if(dlg.open)setRoom();$('roomThemeSwatches').replaceChildren(...t.palette.map(c=>{const b=btn('',()=>inputValue('v7Color',c.toLowerCase()),'room-swatch');b.style.background=c;b.title=c;b.setAttribute('aria-label','Cor '+c);return b}));}
  document.addEventListener('bdi-theme-change',themeChanged);themeChanged();syncGrid();
 })();

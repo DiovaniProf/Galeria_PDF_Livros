@@ -1,3 +1,19 @@
+# Biblioteca Digital Imersiva V10.5 — Espaço CriAtivo
+
+Atualização incremental da V10.4. Substitua os arquivos de código deste pacote e adicione 01.jpg a 15.jpg à raiz do GitHub. Não apague os demais arquivos nem limpe os dados do navegador.
+
+- Imagens extraídas diretamente dos 15 slides de Salas de leitura .pptx; convertidas em JPEG de alta qualidade, sem redimensionar, redesenhar ou recolorir.
+- O portal de escolha mostra recortes panorâmicos 3,6:1 (aproximadamente dos quadros ao encosto); o arquivo original inteiro é usado para fundo fixo e sala. O navegador faz o recorte sem gerar duplicatas obrigatórias.
+- Estética > Transparência do fundo: 0% = imagem totalmente visível; 100% = invisível. Passos de 1%; preferências locais antigas são mantidas. A sala não recebe essa transparência.
+- Fundo fixo: imagem inteira (pode haver faixas em telas não 16:9), preencher tela (recorte de bordas) ou concentração (sem imagem). O leitor preserva o modo noturno/foco.
+- Espaço CriAtivo: 15 salas, nove pontos interativos, tela cheia, seleção independente opcional. A sala acompanha o tema por padrão; preferências independentes já salvas permanecem e podem ser alteradas por Acompanhar o universo visual atual.
+- Títulos oficiais em inglês restaurados. Paletas e mecanismos de edição da V10.4 preservados; posições dos quadros ajustadas por aproximação visual slide a slide.
+
+Arquivos de código modificados: index.html, themes.js, espaco-leitura.js. Novo CSS: espaco-criativo-v105.css. README.md contém estas orientações.
+
+Validação V10.5: sintaxe JS e teste isolado Chromium com scripts/CSS reais e 15 JPGs reais, armazenamento local simulado. Verificados seleção, opacidade 0/37/100%, modos de fundo, catálogo de 15 salas, seleção independente, retorno à sincronização e nove pontos. Navegação HTTP/file bloqueada neste ambiente; publicação GitHub, persistência real e leitura/exportação de PDF real não testadas.
+
+---
 # V10.4 — Premium High Contrast | Oxford Imperial
 
 Pacote cumulativo sobre V10.2 e compatível com V10.3. Substitua index.html, themes.js, themes.css e infinite-worlds.css. Dez paletas revistas; cinco originais. Oxford Imperial: #151515 preto carvão, #503522 madeira nobre, #D8B675 dourado luminoso, #F4EFE5 marfim. Tons funcionais de contraste derivados da paleta. Imagens existentes não são recoloridas. Nenhuma alteração de dados, geometria ou recursos de leitura.
