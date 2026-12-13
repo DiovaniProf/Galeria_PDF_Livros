@@ -223,6 +223,7 @@ let infoTrigger=null;
 function showInfo(id,trigger){
  const gem=gems.find(g=>g[0]===id), content=info[id], dialog=$('iaInfo');if(!gem||!content)return;
  const [,en,pt,,path]=gem;infoTrigger=trigger;
+ dialog.dataset.gem=id;
  dialog.dataset.group=groups.find(g=>g[2].some(item=>item[0]===id))[1];
  $('iaInfoIcon').replaceChildren(makeIcon(path));$('iaInfoTitle').textContent=pt;$('iaInfoEnglish').textContent=en;$('iaInfoIntro').textContent=content[0];
  const area=$('iaInfoSections');area.replaceChildren();
