@@ -4,11 +4,20 @@ html.bdi-app-open[data-image-mode=immersive] .site-bg{background-image:var(--the
 html.bdi-app-open[data-image-mode=focus] .site-bg{display:none;}
 html.bdi-app-open .shell{position:relative;z-index:1;}
 html:not(.bdi-app-open) .site-bg{display:none;}
-/* A faixa panorâmica é um recorte não destrutivo do JPG: largura inteira, 3,6:1. */
-.universe-picture{aspect-ratio:3.6 / 1;}
-.universe-picture img,.room-catalog-panoramic .room-catalog-card img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
-.room-catalog-panoramic .room-catalog-card img{height:auto;aspect-ratio:3.6 / 1;}
-.universe-card:hover img{transform:none;}
+/* V10.6 — portal com imagens inteiras e cartões uniformes. */
+.universe-picture{aspect-ratio:16 / 9;flex:none;}
+.universe-picture img,.room-catalog-panoramic .room-catalog-card img{width:100%;height:100%;object-fit:contain;object-position:center;}
+.room-catalog-panoramic .room-catalog-card img{height:auto;aspect-ratio:16 / 9;}
+.universe-card,.universe-card[data-theme-choice="wonder"],.universe-card.last-selected,.universe-card:hover,.universe-card:focus-visible{background:#152132;border:1px solid #35445a;}
+.universe-card:hover img,.universe-card:focus-visible img{transform:none;}
+.universe-card .universe-caption{border:1px solid transparent;border-radius:0 0 15px 15px;background:#152132;transition:border-color .18s,box-shadow .18s;}
+.universe-card:hover .universe-caption,.universe-card:focus-visible .universe-caption{border-color:var(--card-hover-border);box-shadow:inset 0 0 9px color-mix(in srgb,var(--card-hover-border) 22%,transparent);}
+.universe-card .universe-caption h2{color:#00D9FF;text-shadow:0 0 8px #00D9FF25;}
+.universe-card .universe-audience,.universe-card[data-theme-choice="wonder"] .universe-audience{color:var(--card-hover-border);}
+.universe-card .universe-enter,.universe-card[data-theme-choice="wonder"] .universe-enter{background:transparent;border-color:var(--card-hover-border);color:var(--card-hover-border);}
+.universe-card .universe-caption p,.universe-card[data-theme-choice="wonder"] .universe-caption p{color:#c0cbd8;}
+/* A panorâmica só é ativada no menu Estética, usando o mesmo JPG. Sem deformação. */
+html.bdi-app-open[data-image-mode=panoramic] .site-bg{inset:auto 0;top:50%;height:min(100dvh,calc(100vw / 3.6));transform:translateY(-50%);background-size:cover;background-position:center 30%;}
 /* Sem segunda imagem opaca no cabeçalho: o fundo fica parado durante a rolagem. */
 html.bdi-app-open .v6-hero{background:color-mix(in srgb,var(--panel) 18%,transparent);}
 html.bdi-app-open .v6-hero:before{display:none;}

@@ -1,3 +1,12 @@
+# V10.6 — Portal e estética panorâmica
+
+Atualização incremental sobre V10.5. Substitua na raiz index.html, themes.js e espaco-criativo-v105.css (nome preservado para compatibilidade). Mantenha todos os outros arquivos, inclusive 01.jpg a 15.jpg.
+
+- Portal: 15 imagens completas 16:9, sem recorte ou zoom ao passar o mouse. Cartões com fundo uniforme; títulos em português em azul neon #00D9FF. Contorno temático somente na área textual durante hover ou foco de teclado. As cores do contorno foram escolhidas da identidade visual de cada sala.
+- Estética: novo modo Fundo fixo — panorâmica (3,6:1), com recorte CSS do mesmo JPG, sem distorção, faixa central fixa e controle de transparência preservado. O modo anterior `panorama` continua representando imagem inteira para compatibilidade com preferências salvas.
+- Espaço CriAtivo e catálogo de salas preservam a imagem integral. Nenhum JPG é modificado ou duplicado.
+- Os demais componentes e dados locais permanecem inalterados.
+
 # Biblioteca Digital Imersiva V10.5 — Espaço CriAtivo
 
 Atualização incremental da V10.4. Substitua os arquivos de código deste pacote e adicione 01.jpg a 15.jpg à raiz do GitHub. Não apague os demais arquivos nem limpe os dados do navegador.
