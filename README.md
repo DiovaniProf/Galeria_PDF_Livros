@@ -386,3 +386,8 @@ Atualização cumulativa: inclui os nove arquivos da V10.0 (zoom com rolagem nos
 - Na edição, prévia de capa dura por transformações CSS 3D, com lombada, contracapa, bordas e bloco de páginas. Imagem aplicada à face frontal por encaixe integral (sem corte). A4 e 2:3 têm largura nominal de 280 px; 16:9, 420 px; dimensões responsivas. Galeria mantém a visão frontal.
 - O formato da capa é um metadado; não redimensiona o PDF. Livros antigos mantêm o formato registrado e podem ser reclassificados em Editar livro sem substituir o documento.
 - Validação desta atualização: sintaxe JavaScript e estrutura do pacote. O ambiente bloqueou navegação do navegador de teste; aparência final, gravação de dados e integração no GitHub Pages precisam de verificação no site.
+
+
+## V10.9 — Menu contextual horizontal
+
+Pergunta em uma linha; comandos na faixa imediatamente abaixo, com rolagem horizontal em telas estreitas. Fundo branco e textos pretos em todos os universos. As ações de cor abrem uma caixa organizada com paleta, HEX, amostras e confirmação conjunta. Cancelar não altera o objeto. Mantidas as funções e preferências da V10.8. Substituir index.html, annotations-v7.js e objetos-v107.css.
