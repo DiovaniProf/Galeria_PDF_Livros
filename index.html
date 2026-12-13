@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071427">
   <meta name="description" content="Biblioteca Digital Imersiva: transforme PDFs em livros folheáveis e organize sua galeria com capas personalizadas.">
-  <title>Biblioteca Digital Imersiva V11.1 | Universos do Conhecimento</title>
+  <title>Biblioteca Digital Imersiva V11.2 | Universos do Conhecimento</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="themes.css?v=10.5">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-  <script defer src="app.js?v=11.0"></script>
+  <script defer src="app.js?v=11.2"></script>
   <script defer src="annotations-v7.js?v=10.9"></script>
   <script defer src="reader-v4.js?v=10.8"></script>
   <script defer src="copies-v51.js"></script>
@@ -22,26 +22,27 @@
   <link rel="stylesheet" href="infinite-worlds.css?v=10.5">
   <script defer src="tool-identity.js?v=10.0"></script>
   <link rel="stylesheet" href="espaco-leitura.css?v=10.2">
-  <script defer src="espaco-leitura.js?v=10.8"></script>
+  <script defer src="espaco-leitura.js?v=11.2"></script>
   <link rel="stylesheet" href="estacao-v76.css?v=10.0">
   <script defer src="estacao-v76.js?v=10.8"></script>
   <link rel="stylesheet" href="editorial-v101.css?v=10.2">
   <link rel="stylesheet" href="espaco-criativo-v105.css?v=10.6">
   <link rel="stylesheet" href="objetos-v107.css?v=10.9">
   <link rel="stylesheet" href="estudio-ia-v110.css?v=11.1">
+  <link rel="stylesheet" href="estudio-autoral-v112.css?v=11.2">
   <script defer src="gems-links.js?v=11.0"></script>
   <script defer src="estudio-ia-v110.js?v=11.1"></script>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
   <section id="universePortal" class="universe-portal" aria-labelledby="portalTitle">
- <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V11.1 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
+ <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V11.2 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
  <div class="room-portal-actions"><button class="btn btn-outline" data-room-help>Como usar o Espaço CriAtivo</button></div><div id="universeGrid" class="universe-grid"></div>
  <footer class="portal-foot">Acervo · Leitor · Diário · Estúdio · Portfólio <span>Seus registros permanecem disponíveis em todos os universos.</span></footer>
 </section>
 <div id="app" class="shell" hidden>
     <header class="topbar">
-      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V11.1 · INFINITE WORLDS</small></span></a>
+      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V11.2 · INFINITE WORLDS</small></span></a>
       <nav class="topnav" aria-label="Navegação principal">
         <button class="nav-btn active" data-view="biblioteca">Acervo</button>
         <button class="nav-btn" data-view="leitor">Leitor</button>
@@ -74,11 +75,21 @@
         </section>
       </section>
 
-      <section id="view-gerador" class="view" aria-label="Cadastro e geração de livros">
-        <div class="view-heading"><div><div class="eyebrow">ESTÚDIO DE PUBLICAÇÃO</div><h1>Gerador de <em>livros digitais</em></h1><p>Selecione o PDF, personalize a capa e publique na sua galeria. O documento original permanece intacto.</p></div><button id="backToGallery" class="btn btn-outline">← Voltar à galeria</button></div>
-        <button type="button" class="ia-entry" data-view="criacao-ia">
-          <span class="ia-entry-icon" aria-hidden="true">✦</span><span class="ia-entry-copy"><small>ATELIÊ DE AUTORIA DIGITAL</small><strong>Estúdio de Criação IA</strong><span>Transforme conteúdos em materiais pedagógicos com Gems especializados do Gemini.</span></span><span class="ia-entry-arrow" aria-hidden="true">→</span>
-        </button>
+      <section id="view-gerador" class="view studio-entry-view" aria-label="Estúdio de publicação">
+        <div class="view-heading"><div><div class="eyebrow">ESTÚDIO DE PUBLICAÇÃO</div><h1>Gerador de <em>livros digitais</em></h1><p>Selecione o PDF, personalize a capa e publique na sua galeria. O documento original permanece intacto.</p></div><button id="backToGallery" type="button" class="btn btn-outline">← Voltar à galeria</button></div>
+        <div class="studio-choice-grid" aria-label="Escolha seu estúdio">
+          <button type="button" class="studio-choice" data-view="criacao-ia">
+            <span class="studio-choice-number">01</span>
+            <span class="studio-choice-row"><span class="studio-choice-icon" aria-hidden="true">✦</span><span class="studio-choice-copy"><strong>Estúdio de Criação IA</strong><span>Transforme conteúdos em materiais pedagógicos com Gems especializados do Gemini.</span></span><span class="studio-choice-arrow" aria-hidden="true">→</span></span>
+          </button>
+          <button type="button" class="studio-choice" data-view="criacao-autoral">
+            <span class="studio-choice-number">02</span>
+            <span class="studio-choice-row"><span class="studio-choice-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16 8C12 4 6 4 3 6v20c4-2 9-2 13 2 4-4 9-4 13-2V6c-3-2-9-2-13 2zM16 8v20"/></svg></span><span class="studio-choice-copy"><strong>Estúdio de (Re) Criação Autoral</strong><span>Reelabore, personalize e reorganize materiais autorais, preservando a identidade do conteúdo e ampliando suas possibilidades de publicação.</span></span><span class="studio-choice-arrow" aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </section>
+      <section id="view-criacao-autoral" class="view" aria-label="Estúdio de (Re) Criação Autoral">
+        <div class="view-heading"><div><div class="eyebrow">ESTÚDIO DE PUBLICAÇÃO · 02</div><h1>Estúdio de <em>(Re) Criação Autoral</em></h1><p>Organize seu livro, personalize a capa e publique o material na sua galeria.</p></div><button type="button" class="btn btn-outline" data-view="gerador">← Voltar ao Estúdio</button></div>
         <div class="studio-grid">
           <form id="bookForm" class="panel form-panel">
             <div class="panel-heading"><span class="step">01</span><div><h2>Informações do livro</h2><p>Identificação e organização do material</p></div></div>

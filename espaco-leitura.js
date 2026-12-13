@@ -47,7 +47,7 @@
  function stamp(id){history=[{id,time:Date.now()},...history.filter(h=>h.id!==id)].slice(0,300);safeSet('bdi-v75-history',history)}
  const oldLoad=loadV4Reader;loadV4Reader=async function(id){await oldLoad(id);if(state.readerId===id&&state.pdf&&!id.startsWith("estacao-temp-"))stamp(id)};
  function closeRoom(){if(immersive)void leaveImmersive();if(dlg.open)dlg.close()}
- function navigateView(v){closeRoom();if(v==='gerador')startNew();else switchView(v)}
+ function navigateView(v){closeRoom();switchView(v)}
  async function act(key){if(immersive)await leaveImmersive();if(key==='appearance'){showDetails('rooms');return}if(['favorites','history','tools','leitor'].includes(key)){closeRoom();showBooks(key);return}navigateView(key)}
  function toggleFavorite(id){if(fav.has(id))fav.delete(id);else fav.add(id);safeSet('bdi-v75-favorites',[...fav])}
  async function readNow(id,editing=false){bookDlg.close();try{const record=await notesRead(id);reading.mode=MODES.some(m=>m.id===record.preferredMode)?record.preferredMode:'flip';await loadV4Reader(id);if(editing&&state.readerId===id&&state.pdf)changeMarking(true)}catch(e){toast('Não foi possível abrir o livro: '+e.message,true)}}

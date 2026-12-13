@@ -409,3 +409,10 @@ Atualização incremental sobre a V11.0. Substitua `index.html`, `estudio-ia-v11
 Cada um dos 12 cartões tem o botão VER +, independentemente de possuir link cadastrado. Abre uma janela informativa com título bilíngue, frase introdutória e cinco menus expansíveis (inicialmente recolhidos): produções, personalização, materiais, aplicação pedagógica e formatos. Cada seção pode ser aberta ou fechada separadamente. VOLTAR, × e Esc fecham a janela; o foco retorna ao cartão. O botão ACESSAR GEM usa a configuração existente e só é habilitado quando houver link válido. A janela acompanha as cores do universo, com texto preto em Horizon, e possui rolagem para conteúdo extenso.
 
 Os textos descrevem as capacidades planejadas dos Gems; esta atualização não cria os assistentes no Gemini nem implementa geração ou exportação de conteúdo pela biblioteca. Formatos dependem do Gem e da disponibilidade no Gemini.
+
+
+## V11.2 — Dois estúdios, entrada simplificada
+
+A aba Estúdio apresenta exclusivamente dois cartões: 01 Estúdio de Criação IA e 02 Estúdio de (Re) Criação Autoral. O formulário original (informações, arquivos, capa, prévia e publicação) foi movido integralmente para a segunda opção. Os atalhos de novo livro e edição continuam abrindo diretamente o formulário. O hotspot Estúdio do Espaço CriAtivo abre a seleção dos dois ambientes. Ambos os estúdios têm retorno à seleção. O tema ativo controla as cores, inclusive o contraste Horizon.
+
+Substituir index.html, app.js, espaco-leitura.js e README.md; adicionar estudio-autoral-v112.css. Não substituir gems-links.js, estudio-ia-v110.js ou imagens. Base: V11.1.
