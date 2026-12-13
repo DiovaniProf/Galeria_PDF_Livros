@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071427">
   <meta name="description" content="Biblioteca Digital Imersiva: transforme PDFs em livros folheáveis e organize sua galeria com capas personalizadas.">
-  <title>Biblioteca Digital Imersiva V10.9 | Universos do Conhecimento</title>
+  <title>Biblioteca Digital Imersiva V11.0 | Universos do Conhecimento</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="themes.css?v=10.5">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-  <script defer src="app.js?v=10.2"></script>
+  <script defer src="app.js?v=11.0"></script>
   <script defer src="annotations-v7.js?v=10.9"></script>
   <script defer src="reader-v4.js?v=10.8"></script>
   <script defer src="copies-v51.js"></script>
@@ -28,17 +28,20 @@
   <link rel="stylesheet" href="editorial-v101.css?v=10.2">
   <link rel="stylesheet" href="espaco-criativo-v105.css?v=10.6">
   <link rel="stylesheet" href="objetos-v107.css?v=10.9">
+  <link rel="stylesheet" href="estudio-ia-v110.css?v=11.0">
+  <script defer src="gems-links.js?v=11.0"></script>
+  <script defer src="estudio-ia-v110.js?v=11.0"></script>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
   <section id="universePortal" class="universe-portal" aria-labelledby="portalTitle">
- <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V10.9 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
+ <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V11.0 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
  <div class="room-portal-actions"><button class="btn btn-outline" data-room-help>Como usar o Espaço CriAtivo</button></div><div id="universeGrid" class="universe-grid"></div>
  <footer class="portal-foot">Acervo · Leitor · Diário · Estúdio · Portfólio <span>Seus registros permanecem disponíveis em todos os universos.</span></footer>
 </section>
 <div id="app" class="shell" hidden>
     <header class="topbar">
-      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V10.9 · INFINITE WORLDS</small></span></a>
+      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V11.0 · INFINITE WORLDS</small></span></a>
       <nav class="topnav" aria-label="Navegação principal">
         <button class="nav-btn active" data-view="biblioteca">Acervo</button>
         <button class="nav-btn" data-view="leitor">Leitor</button>
@@ -73,6 +76,9 @@
 
       <section id="view-gerador" class="view" aria-label="Cadastro e geração de livros">
         <div class="view-heading"><div><div class="eyebrow">ESTÚDIO DE PUBLICAÇÃO</div><h1>Gerador de <em>livros digitais</em></h1><p>Selecione o PDF, personalize a capa e publique na sua galeria. O documento original permanece intacto.</p></div><button id="backToGallery" class="btn btn-outline">← Voltar à galeria</button></div>
+        <button type="button" class="ia-entry" data-view="criacao-ia">
+          <span class="ia-entry-icon" aria-hidden="true">✦</span><span class="ia-entry-copy"><small>ATELIÊ DE AUTORIA DIGITAL</small><strong>Estúdio de Criação IA</strong><span>Transforme conteúdos em materiais pedagógicos com Gems especializados do Gemini.</span></span><span class="ia-entry-arrow" aria-hidden="true">→</span>
+        </button>
         <div class="studio-grid">
           <form id="bookForm" class="panel form-panel">
             <div class="panel-heading"><span class="step">01</span><div><h2>Informações do livro</h2><p>Identificação e organização do material</p></div></div>
@@ -123,6 +129,12 @@
         </div>
       </section>
       <section id="view-leitor" class="view" aria-label="Sala de leitura"><div class="view-heading"><div><div class="eyebrow">INVESTIGAR</div><h1>Sala de <em>leitura</em></h1><p>Escolha um livro e retome sua jornada. Os seis modos de leitura estão disponíveis.</p></div></div><div id="readerBooks" class="v6-list"></div></section>
+      <section id="view-criacao-ia" class="view ia-view" aria-label="Estúdio de Criação IA">
+        <div class="ia-header"><div><div class="eyebrow">ATELIÊ DE AUTORIA DIGITAL</div><h1>Estúdio de <em>Criação IA</em></h1><p>Imagine. Transforme. Produza. Compartilhe.</p><p class="ia-lead">Escolha uma ferramenta especializada para transformar suas fontes de conhecimento em experiências de aprendizagem.</p></div><div class="ia-header-actions"><button type="button" class="btn btn-outline" data-view="gerador">← Voltar ao Estúdio</button><button type="button" class="btn btn-outline" id="iaManage">⚙ Gerenciar links dos Gems</button></div></div>
+        <div class="ia-toolbar"><div><strong id="iaCount">0 de 12 Gems conectados</strong><p>Os acessos serão habilitados à medida que os links forem cadastrados.</p></div><label class="ia-filter">Pesquisar ferramentas<input id="iaSearch" type="search" placeholder="Ex.: HQ, avaliação, plano de aula"></label></div>
+        <div id="iaCatalog"></div><p id="iaEmpty" hidden>Nenhuma ferramenta corresponde à pesquisa.</p>
+        <div class="ia-workflow"><strong>Do conteúdo à produção</strong><div><span>01 · Escolha uma ferramenta</span><span>02 · Produza no Gemini</span><span>03 · Importe o resultado à biblioteca</span></div><p>Os Gems abrem em outra aba. O envio de materiais e a importação do resultado são feitos pelo usuário, de acordo com os formatos aceitos pela biblioteca.</p></div>
+      </section>
       <section id="view-diario" class="view" aria-label="Diário de aprendizagem"><div class="view-heading"><div><div class="eyebrow">REFLETIR</div><h1>Diário de <em>aprendizagem</em></h1><p>Reúna registros de todos os livros. Abra a página de origem para continuar a reflexão.</p></div><button class="btn btn-outline" id="diaryBackupV6">Exportar diários JSON</button></div><div class="v6-filter"><label for="diarySearch">Pesquisar registros</label><input id="diarySearch" type="search" placeholder="Livro, conceito ou reflexão"><label for="diaryTypeFilter">Categoria</label><select id="diaryTypeFilter"><option value="">Todas</option><option>Aprendizagem</option><option>Questionamento</option><option>Reflexão crítica</option><option>Conexão interdisciplinar</option><option>Síntese pessoal</option><option>Registro livre</option></select></div><div id="diarySummary" class="v6-summary"></div><div id="diaryEntries" class="v6-list"></div></section>
       <section id="view-portfolio" class="view" aria-label="Portfólio"><div class="view-heading"><div><div class="eyebrow">DEMONSTRAR</div><h1>Portfólio de <em>aprendizagem</em></h1><p>Transforme as anotações e os destaques de cada obra em evidências de aprendizagem. Exporte em PDF ou DOCX, ou salve na biblioteca.</p></div></div><div id="portfolioSummary" class="v6-summary"></div><section class="station-portfolio"><h2>Materiais salvos no portfólio</h2><div id="stationPortfolio" class="v6-list"></div></section><div id="portfolioBooks" class="v6-list"></div></section>
     </main>
@@ -172,5 +184,6 @@
 <dialog id="roomHelp" class="room-small-dialog" aria-labelledby="roomHelpTitle"><header class="room-modal-head"><h2 id="roomHelpTitle">Como usar o Espaço CriAtivo</h2><button data-close-room="roomHelp" aria-label="Fechar">×</button></header><p>Por padrão, a sala acompanha o universo visual escolhido. Use Alterar Espaço CriAtivo para escolher outra sala independentemente, ou selecionar Acompanhar o universo visual atual para sincronizar a sala. Na sala, clique nos objetos para acessar as funções da biblioteca. As mesmas funções estão nos atalhos abaixo da imagem. Em Tela cheia, somente a imagem aparece inicialmente. Mova o mouse ou toque na tela para revelar os controles temporários; H alterna os pontos interativos e Esc retorna à janela. A imagem conserva a proporção 16:9, sem recortes.</p><div id="roomHelpMap"></div><h3>Patrimônio visual do projeto</h3><div id="roomPatrimony"></div><p class="room-note">Livros, diários, favoritos e histórico são locais ao navegador. Os 15 fundos e as 15 salas usam os mesmos arquivos JPG. A transparência afeta apenas o fundo da biblioteca.</p></dialog>
 <dialog id="roomDetails" class="room-small-dialog" aria-labelledby="roomDetailsTitle"><header class="room-modal-head"><h2 id="roomDetailsTitle"></h2><button data-close-room="roomDetails" aria-label="Fechar">×</button></header><div id="roomDetailsContent"></div></dialog>
 <dialog id="roomBookDialog" class="room-small-dialog" aria-labelledby="roomBookTitle"><header class="room-modal-head"><h2 id="roomBookTitle"></h2><button data-close-room="roomBookDialog" aria-label="Fechar">×</button></header><div id="roomBookList"></div></dialog>
+<dialog id="iaManager" class="ia-manager" aria-labelledby="iaManagerTitle"><form id="iaLinkForm"><header><div><div class="eyebrow">CONFIGURAÇÃO DO CATÁLOGO</div><h2 id="iaManagerTitle">Gerenciar links dos Gems</h2></div><button class="btn btn-outline" id="iaClose" type="button" aria-label="Fechar">×</button></header><p>Insira o link compartilhável de cada Gem. Os campos vazios permanecem indisponíveis. Apenas endereços HTTPS do Gemini são aceitos.</p><div id="iaLinkFields"></div><div class="ia-manager-note">Salvar neste navegador afeta somente este dispositivo. Para disponibilizar os links a todos os visitantes, exporte <code>gems-links.js</code> e substitua esse arquivo na raiz do GitHub. O acesso ao Gem dependerá das permissões de compartilhamento no Gemini.</div><p id="iaStatus" role="status" aria-live="polite"></p><footer><button type="button" class="btn btn-outline" id="iaReset">Usar links do site</button><button type="button" class="btn btn-outline" id="iaExport">Exportar para GitHub</button><button type="submit" class="btn btn-primary">Salvar neste navegador</button></footer></form></dialog>
 </body>
 </html>

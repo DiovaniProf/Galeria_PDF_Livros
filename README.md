@@ -391,3 +391,13 @@ Atualização cumulativa: inclui os nove arquivos da V10.0 (zoom com rolagem nos
 ## V10.9 — Menu contextual horizontal
 
 Pergunta em uma linha; comandos na faixa imediatamente abaixo, com rolagem horizontal em telas estreitas. Fundo branco e textos pretos em todos os universos. As ações de cor abrem uma caixa organizada com paleta, HEX, amostras e confirmação conjunta. Cancelar não altera o objeto. Mantidas as funções e preferências da V10.8. Substituir index.html, annotations-v7.js e objetos-v107.css.
+
+## V11.0 — Estúdio de Criação IA
+
+Atualização incremental sobre V10.9. Adicione/substitua os seis arquivos do pacote na raiz do repositório. Não altere os JPGs nem os demais arquivos. Na aba Estúdio, o botão **Estúdio de Criação IA** abre uma nova área independente dentro da mesma aplicação, preservando o gerador de livros e a navegação principal.
+
+O catálogo tem 12 cartões em quatro categorias, pesquisa e contador de links configurados. Os links começam vazios: nenhum Gem foi criado nesta atualização. No botão **Gerenciar links dos Gems**, cole os endereços compartilháveis HTTPS do Gemini (gemini.google.com ou g.co/gemini/…). Salve neste navegador para uso local, ou clique em **Exportar para GitHub** e substitua o arquivo `gems-links.js` na raiz do repositório para disponibilizar a configuração padrão a todos os visitantes. As configurações locais diferentes do padrão prevalecem no dispositivo; use **Usar links do site** para restaurar os padrões publicados. Os Gems precisam ter as permissões de compartilhamento adequadas na conta Google. A configuração é pública e não deve conter segredos ou chaves de API. Não há autenticação administrativa no gerenciador local; somente quem tiver acesso de escrita ao repositório poderá publicar os links para todos.
+
+O Gem abre em nova aba. Os materiais são enviados ao Gemini e importados de volta à biblioteca manualmente, conforme os formatos aceitos. Os prompts mestres e a criação dos Gems ficam para a etapa seguinte. Não há API de Gemini nesta versão.
+
+Validação: sintaxe JavaScript e testes de interface em Chromium isolado com armazenamento simulado, sem serviços externos. A navegação direta para a aplicação completa foi bloqueada no ambiente de testes; publicação GitHub Pages, persistência real entre sessões, acesso a Gems reais e fluxos de leitura/exportação não foram validados nesta atualização.
