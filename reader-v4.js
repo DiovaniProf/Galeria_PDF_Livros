@@ -32,7 +32,7 @@ function openReadingDB(){
 async function notesRead(id){const db=await openReadingDB();return new Promise((ok,no)=>{const r=db.transaction('anotacoes','readonly').objectStore('anotacoes').get(id);r.onsuccess=()=>ok(r.result||{id,entries:[],marks:[],lastPage:1,preferredMode:'flip'});r.onerror=()=>no(r.error)})}
 async function notesPersist(){if(!reading.record)return;reading.record.lastPage=state.page;reading.record.preferredMode=reading.mode;if(reading.record.id.startsWith("estacao-temp-"))return;const data=structuredClone(reading.record);const db=await openReadingDB();return new Promise((ok,no)=>{const t=db.transaction('anotacoes','readwrite');t.objectStore('anotacoes').put(data);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 function notesSchedule(){clearTimeout(reading.saveTimer);reading.saveTimer=setTimeout(()=>notesPersist().catch(e=>toast('Falha ao salvar anotações: '+e.message,true)),450)}
-function modePicker(id=null){reading.pendingId=id;const dialog=$('modeDialog');($('reader').hidden?document.body:$('reader')).append(dialog);const grid=$('modeGrid');grid.replaceChildren();for(const mode of MODES){const b=document.createElement('button');b.type='button';b.className='mode-option'+(reading.mode===mode.id?' selected':'');b.innerHTML=`<span class="mode-icon">${mode.icon}</span><b>${mode.name}</b><small>${mode.desc}</small>`;b.onclick=()=>{reading.mode=mode.id;$('modeDialog').hidden=true;const openId=reading.pendingId;reading.pendingId=null;if(openId)loadV4Reader(openId);else if(state.pdf){if(reading.record)notesSchedule();state.zoom=1;state.page=Math.min(state.page,state.pdf.numPages);renderSpread()}};grid.append(b)}$('modeDialog').hidden=false;}
+function modePicker(id=null){reading.pendingId=id;const dialog=$('modeDialog');($('reader').hidden?document.body:$('reader')).append(dialog);const grid=$('modeGrid');grid.replaceChildren();for(const mode of MODES){const b=document.createElement('button');b.type='button';b.className='mode-option'+(reading.mode===mode.id?' selected':'');b.innerHTML=`<span class="mode-icon">${mode.icon}</span><b>${mode.name}</b><small>${mode.desc}</small>`;b.onclick=()=>{reading.mode=mode.id;$('modeDialog').hidden=true;const openId=reading.pendingId;reading.pendingId=null;if(openId)loadV4Reader(openId);else if(state.pdf){if(reading.record)notesSchedule();state.zoom=1;state.zoomFit=null;state.page=Math.min(state.page,state.pdf.numPages);renderSpread()}};grid.append(b)}$('modeDialog').hidden=false;}
 function closeModePicker(){$('modeDialog').hidden=true;reading.pendingId=null}
 openReader=function(id){modePicker(id)};
 async function loadV4Reader(id){
@@ -51,7 +51,7 @@ async function loadV4Reader(id){
   $('diaryTransferStatus').textContent='';
   await renderSpread();
 }
-closeReader=function(){$('copiesDialog').hidden=true;closeModePicker();clearTimeout(reading.saveTimer);if(reading.record)notesPersist().catch(()=>{});reading.extraToken++;reading.record=null;V7UI.reset();$('extraPages').hidden=true;$('extraPages').replaceChildren();$('highlightTools').hidden=true;reading.marking=false;updateToolbar();baseCloseReader()};
+closeReader=function(){V7UI.finishToolConfiguration();$('copiesDialog').hidden=true;closeModePicker();clearTimeout(reading.saveTimer);if(reading.record)notesPersist().catch(()=>{});reading.extraToken++;reading.record=null;V7UI.reset();$('extraPages').hidden=true;$('extraPages').replaceChildren();$('highlightTools').hidden=true;reading.marking=false;updateToolbar();baseCloseReader()};
 function isSingle(){return reading.mode==='presentation'||reading.mode==='night'||baseSinglePage()}
 singlePageMode=function(){return isSingle()};
 function updateToolbar(){
@@ -108,14 +108,14 @@ async function makeExtraPage(num,thumb,token){
   const area=document.createElement('div');area.className='extra-canvas';box.append(area);
   if(thumb)box.onclick=()=>{if(reading.marking)return;reading.mode='standard';state.page=num;renderSpread()};
   const page=await state.pdf.getPage(num);if(token!==reading.extraToken)return null;
-  const natural=page.getViewport({scale:1});const maxWidth=thumb?190:880;
+  const natural=page.getViewport({scale:1});const maxWidth=thumb?190:Math.max(100,(state.zoomFit==='width'?$('extraPages').clientWidth-70:state.zoomFit==='height'?($('extraPages').clientHeight-160)*natural.width/natural.height:880)*state.zoom);
   const scale=maxWidth/natural.width, pixel=Math.min(devicePixelRatio||1,2);
   const vp=page.getViewport({scale:scale*pixel});const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);c.style.width=(vp.width/pixel)+'px';c.style.height=(vp.height/pixel)+'px';
   const complete=await renderPdfCanvas(page,c,vp,()=>token===reading.extraToken&&!!state.pdf);if(!complete)return null;
-  area.append(makeLayer(num,c));return box;
+  const frame=makeLayer(num,c);frame.style.setProperty('--v100-page-height',c.style.height);area.append(frame);return box;
 }
 async function renderExtra(){
-  const token=++reading.extraToken;state.loadToken++;
+  const token=++reading.extraToken;state.loadToken++;$('zoomValue').textContent=Math.round(state.zoom*100)+'%';
   $('book').hidden=true;$('extraPages').hidden=false;
   const area=$('extraPages');area.className='extra-pages '+(reading.mode==='thumbnails'?'thumbnails':'continuous');area.replaceChildren();
   $('loadingReader').hidden=false;$('jumpPage').value=state.page;
@@ -168,7 +168,7 @@ async function exportAnnotated(){
 function hexRgb(h){const t=h.replace('#','');return [parseInt(t.slice(0,2),16)/255,parseInt(t.slice(2,4),16)/255,parseInt(t.slice(4,6),16)/255]}
 $('modeChoiceBtn').addEventListener('click',()=>modePicker());$('modeDialogClose').addEventListener('click',closeModePicker);
 $('noteToggle').addEventListener('click',changeNotes);$('notesClose').addEventListener('click',changeNotes);
-$('markToggle').addEventListener('click',()=>changeMarking());$('highlightStop').addEventListener('click',()=>changeMarking(false));
+$('markToggle').addEventListener('click',()=>{if(!reading.marking)changeMarking(true);else $('v7Collapse').click()});$('highlightStop').addEventListener('click',()=>{if(reading.marking&&!$('highlightTools').classList.contains('v7-collapsed'))$('v7Collapse').click()});$('v108FinishEdit').addEventListener('click',()=>{V7UI.finishToolConfiguration();changeMarking(false)});
 V7UI.setup();
 $('notesSave').addEventListener('click',saveNote);$('saveAnnotated').addEventListener('click',exportAnnotated);
 $('modeDialog').addEventListener('click',e=>{if(e.target===$('modeDialog'))closeModePicker()});

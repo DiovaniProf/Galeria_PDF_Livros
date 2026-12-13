@@ -1,3 +1,26 @@
+# V10.8 — Baú de Ferramentas: persistência das configurações
+
+Correção incremental para instalações V10.7. Substitua os seis arquivos do ZIP na raiz do repositório; mantenha os demais arquivos e imagens.
+
+- O botão × e «Usar na página» recolhem o painel sem desligar a edição. «Expandir» ou o botão da caixa de ferramentas reabrem o painel. «Concluir edição» desativa a edição de propósito.
+- Os atalhos de desenho não recolhem automaticamente o painel: é possível configurar ferramenta, forma, preenchimento, contorno, cor, espessura e opacidade antes de retornar à página. Uma ferramenta de desenho ativa por vez; seus atributos são combináveis.
+- Preferências guardadas no localStorage (bdi-editor-preferences-v108), com validação na leitura. Se o navegador bloquear o armazenamento, continuam válidas durante a sessão.
+- Cores de traço e contorno são sincronizadas para linhas, setas e caneta; contorno e interior são independentes em figuras com ambos habilitados. Os eventos input e change são aceitos.
+- As alterações explícitas de estilo de um objeto selecionado são aplicadas ao retornar à página, mantendo a geometria e o histórico de desfazer/refazer; a seleção de texto conserva seu editor próprio. O preenchimento é exclusivo de formas fechadas.
+- Teste isolado em Chromium, com scripts e HTML reais carregados em documento de teste, página de desenho simulada e armazenamento local simulado: desenho de linha, retângulo, alteração de cores de objeto existente, fechamento e reabertura do painel e gravação das preferências. A navegação por URL foi bloqueada no ambiente; a publicação no GitHub Pages, o armazenamento real após recarregar e a exportação de PDF não foram testados.
+
+# V10.7 — Objetos editáveis e símbolos científicos
+
+Atualização incremental sobre V10.6. Substitua os arquivos homônimos na raiz do GitHub, acrescente objetos-v107.css e mantenha os demais arquivos e imagens JPG 01–15.
+
+- Horizon: texto preto e superfícies claras onde necessário; os cartões de ferramentas usam texto e ícone pretos durante o hover em todos os universos. A arte e as imagens não foram alteradas.
+- Com marcações ativas, duplo clique sobre um objeto para selecioná-lo; clique direito para abrir ações conforme a forma. Rotação por graus; vértices disponíveis para polígonos, extremidades das linhas e setas, pontos amostrados dos traços livres. Círculos não possuem vértices. Contorno e preenchimento somente quando aplicáveis.
+- Agrupar objetos: selecione a opção no menu contextual ou no painel. Arraste uma área que contenha os objetos inteiros na mesma página. Dois ou mais elementos são necessários. O agrupamento preserva os traços independentes, que passam a mover-se, girar e ser excluídos juntos. Duplo clique no grupo abre Desagrupar. O grupo é lógico, não funde os traços em um desenho rasterizado. Desfazer/refazer mantém o histórico da sessão. A exportação de diário JSON preserva a identificação dos grupos; PDFs exportados apresentam a aparência final e não são editáveis como grupos.
+- Símbolos científicos: botão no painel e dentro do editor de texto. Categorias Matemática, Letras gregas, Física e Química. Combine caracteres Unicode, insira numa caixa de texto e edite normalmente. Não é um editor de equações estruturadas ou LaTeX. A renderização depende das fontes disponíveis no navegador.
+- Validação: sintaxe JavaScript e testes automatizados das funções de geometria. Navegação local no Chromium bloqueada por política do ambiente; interação completa, exportação real e GitHub Pages ainda não validados.
+
+---
+
 # V10.6 — Portal e estética panorâmica
 
 Atualização incremental sobre V10.5. Substitua na raiz index.html, themes.js e espaco-criativo-v105.css (nome preservado para compatibilidade). Mantenha todos os outros arquivos, inclusive 01.jpg a 15.jpg.
