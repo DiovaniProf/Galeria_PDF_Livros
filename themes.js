@@ -36,6 +36,11 @@
  wonder.surface='#FFFFFF'; wonder.muted='#52647C'; wonder.colors=['#FFF7E8','#EAF4FF','#1558B8','#FF7824','#FFB800','#163251'];
  wonder.ui={accent:'#1558B8',accent2:'#B7470C',gold:'#8A5500',primary:'#FFB800',ink:'#163251',text:'#163251',rawAccent:'#1558B8',rawSecondary:'#FF7824',rawDetail:'#38BDF8'};
  wonder.font='Nunito, system-ui, sans-serif'; wonder.shape='16px';
+ // V11.4 — Gallery Premium: identidade funcional exclusiva de Art Universe.
+ const art=themes.find(t=>t.id==='art');
+ art.surface='#2D2332'; art.muted='#CFC1D1'; art.colors=['#18151E','#392437','#E8B85D','#EF6A9C','#5BD7DF','#F5E8D3'];
+ art.ui={accent:'#E8B85D',accent2:'#EF6A9C',gold:'#E8B85D',primary:'#E8B85D',ink:'#18151E',text:'#F5E8D3',rawAccent:'#E8B85D',rawSecondary:'#EF6A9C',rawDetail:'#5BD7DF'};
+ art.palette=['#18151E','#751D40','#EF6A9C','#E8B85D']; art.font='Manrope, Inter, system-ui, sans-serif'; art.shape='14px';
  window.BDIThemes={all:themes,current:()=>getTheme(),select:id=>{pref.theme=id;apply()}};
  const icons={biblioteca:'<path d="M3 4h4v16H3zM9 4h4v16H9zM15 5l4-1 4 15-4 1z"/>',leitor:'<path d="M12 6C8 3 5 3 2 5v15c4-2 7-1 10 1 3-2 6-3 10-1V5c-3-2-6-2-10 1v15"/>',diario:'<rect x="5" y="3" width="15" height="19" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/>',gerador:'<path d="M12 3v18M3 12h18M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="5"/>',portfolio:'<path d="m3 8 4-5h10l4 5-9 13zM3 8h18M7 3l5 18 5-18"/>'};
  const menu=[['biblioteca','Acervo','Explorar'],['leitor','Leitor','Investigar'],['diario','Diário','Descobrir'],['gerador','Estúdio','Criar'],['portfolio','Portfólio','Evoluir']];
