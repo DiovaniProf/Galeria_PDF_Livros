@@ -1,0 +1,39 @@
+MULTIVERSE — BIBLIOTECA DIGITAL IMERSIVA V11.7
+Atualização: 15 salas, 30 atmosferas e 120 capas vetoriais
+
+INSTALAÇÃO NO GITHUB
+1. Este pacote foi preparado sobre a V11.6 (Biblioteca_V11_6_Sala_01_Capas_Dinamicas.zip) e themes.js da V11.4.
+2. Faça backup do repositório atual. Extraia o ZIP e envie os seis arquivos de código à raiz do repositório, substituindo index.html, app.js e themes.js e acrescentando cover-catalog-v117.js, cover-studio-v117.js e cover-studio-v117.css.
+3. Preserve os demais arquivos JS/CSS e todos os JPGs das 15 salas, bem como os links dos Gems. Os arquivos cover-studio-v116.* podem permanecer, mas não são carregados pela nova página. Não apague outras dependências.
+4. Faça commit e aguarde a publicação normal do GitHub Pages. Recarregue o navegador com Ctrl+F5. Caso existam alterações posteriores à V11.6 no seu repositório, compare os arquivos antes de substituir.
+
+COMO USAR
+- Escolha uma sala no portal. No Acervo, no menu Estética ou no Estúdio de Criação IA, selecione a atmosfera 1 ou 2. A preferência é independente para cada uma das 15 salas, armazenada localmente.
+- O Estúdio Autoral acompanha o tema e a atmosfera. O botão Ver os 8 modelos desta sala exibe as amostras nas duas atmosferas, em A4, 2:3, 9:16 e 16:9. Selecione uma para aplicar o formato e a atmosfera à prévia.
+- A capa automática usa apenas os campos preenchidos pelo usuário. Título, autor, subtítulo, coleção, instituição, ano e edição. O título de demonstração do catálogo não é copiado para o formulário. Os textos são dimensionados e quebrados conforme o formato.
+- Em Personalizar elementos é possível fixar uma das duas paletas, ativar ou desativar símbolo, moldura, arcos e lombada. Uma imagem enviada pelo usuário tem prioridade; Remover imagem e usar modelo retorna à capa SVG.
+- A galeria usa o SVG sem salvar arquivos de imagem adicionais. Livros sem coverStudio usam a sala corrente; livros com configuração gravada usam sua sala de origem, acompanhando a respectiva atmosfera em modo automático ou preservando a escolha fixa em modo personalizado. Imagens já existentes têm prioridade.
+- Preferências antigas crystal/ocean e ivory/oxford da V11.6 são mapeadas para a primeira/segunda atmosfera da Knowledge Universe. Nenhuma migração destrutiva de dados. Os PDFs e o IndexedDB existentes são preservados.
+
+ATMOSFERAS
+01 Knowledge Universe: Cristal Celestial / Oceano Elétrico
+02 Blue Infinity: Azul Glacial / Safira Imperial
+03 Oxford Imperial: Pérola de Oxford / Ébano Dourado
+04 Quantum Quest: Cristal Holográfico / Obsidiana Neon
+05 Wonder World Alive: Amanhecer Dourado / Laranja Fantasia
+06 Horizon: Areia Rosada / Terracota Imperial
+07 Art Universe: Pérola Artística / Carmim Veneziano
+08 Sport Arena: Bronze Olímpico / Rubi Metálico
+09 Academic Excellence: Prata Universitária / Azul Reitoria
+10 Editorial Press: Pérola Editorial / Grafite Cinematográfico
+11 Humanitas: Pergaminho Filosófico / Mogno Filosófico
+12 Nature Discovery: Cristal Biológico / Esmeralda Molecular
+13 Expression World: Coral Expressivo / Magenta Editorial
+14 Mathematical Infinity: Marfim Pitagórico / Índigo Quântico
+15 Green Future: Horizonte Regenerativo / Turquesa Oceânica
+
+IMPLEMENTAÇÃO E LIMITAÇÕES
+- Matriz vetorial derivada do catálogo Multiverse_Catalogo_Interativo_120_Capas.html. Os símbolos 01 a 06 e 15 são reconstruções geométricas conforme as definições disponíveis, conforme ressalva já registrada no catálogo. Alguns tons complementares da Green Future também foram reconstruídos. As amostras usam o mesmo gerador SVG do catálogo. As capas autorais usam os mesmos símbolos, paletas, degradês e molduras, ajustando o posicionamento conforme os textos reais.
+- As cores funcionais da interface (fundo, superfícies, texto, botões e bordas) são derivadas das paletas das capas com ajustes de contraste; não constituem uma reprodução de paletas de interface previamente aprovadas. Identidades semânticas de ferramentas, imagens JPG e elementos específicos da interface continuam existentes. Não houve inclusão de imagens rasterizadas.
+- Verificação: sintaxe JavaScript; Chromium isolado com HTML e CSS recuperados e módulos locais disponíveis: 120 prévias autorais, 120 amostras de catálogo, seleção por sala, dimensões, sincronização, edição de registro simulado, precedência da imagem personalizada, remoção de imagem, preferência em armazenamento simulado e prévia em viewport 390 px. Nenhum erro JS nesses testes.
+- O sandbox bloqueou a navegação por URL e não permitiu testar IndexedDB real, publicação/leitura de PDF no domínio, nem todas as ferramentas. Faltaram tool-identity.js e estacao-v76.css na base de teste, além dos JPGs originais e dependências CDN. Mantenha esses arquivos no repositório. O GitHub não foi alterado diretamente.
