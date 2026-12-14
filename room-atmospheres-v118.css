@@ -1,0 +1,29 @@
+/* V11.8 — functional room palettes; separate from cover SVG. */
+[data-room-atmosphere-status]{font-size:.78rem;display:block;line-height:1.45;opacity:.9}
+#bdi118-ia-room-select,#bdi117-quick,#bdi117-appearance{max-width:100%}
+/* Apply only on rooms whose functional surface codes were recovered. */
+:root[data-room-atmosphere] .app,:root[data-room-atmosphere] body{background-color:var(--room-surface);color:var(--room-text)}
+:root[data-room-atmosphere] :is(.topbar,.topnav,.ia-header){background:var(--room-header);color:var(--room-header-text);border-color:var(--room-border)}
+:root[data-room-atmosphere] :is(.topbar,.topnav,.ia-header) :is(h1,h2,p,em,.eyebrow,.brand,.brand b,.brand small,.brand-mark,.nav-btn:not(.active)){color:var(--room-header-text)}
+:root[data-room-atmosphere] :is(.book-card,.panel,.environment-card,.room-home,.ia-card,.ia-toolbar,.ia-workflow,.ia-info,.studio-choice,.v6-book-row,.v6-entry,.empty-state,.v6-empty){background:var(--room-card);color:var(--room-text);border-color:var(--room-border)}
+:root[data-room-atmosphere] :is(.ia-card h3,.ia-category-heading h2,.room-home h2,.room-home p,.environment-card b){color:var(--room-text)}
+:root[data-room-atmosphere] :is(.ia-desc,.ia-gem-state){color:var(--room-muted)}
+:root[data-room-atmosphere] :is(.field input,.field textarea,.field select,.search,.filters select,.ia-filter input){background:var(--room-card);color:var(--room-text);border-color:var(--room-border)}
+/* Green Future: recovered four semantic families, shared by the three Gems in each group. */
+:root[data-theme=green][data-room-atmosphere] :is(.ia-category,.ia-info)[data-group="01"]{--group-accent:#BB6240;--group-bright:#E9AF92;--group-ink:#934528;--group-light:#FBE9DF}
+:root[data-theme=green][data-room-atmosphere] :is(.ia-category,.ia-info)[data-group="02"]{--group-accent:#648747;--group-bright:#BDD79C;--group-ink:#42652C;--group-light:#EAF2DE}
+:root[data-theme=green][data-room-atmosphere] :is(.ia-category,.ia-info)[data-group="03"]{--group-accent:#378B9D;--group-bright:#A2D9E1;--group-ink:#226575;--group-light:#E2F3F5}
+:root[data-theme=green][data-room-atmosphere] :is(.ia-category,.ia-info)[data-group="04"]{--group-accent:#C79B3B;--group-bright:#E9CB87;--group-ink:#795515;--group-light:#FFF2D2}
+:root[data-theme=green][data-room-atmosphere="0"] :is(.ia-category,.ia-info){--ia-category-accent:var(--group-ink)}
+:root[data-theme=green][data-room-atmosphere="1"] :is(.ia-category,.ia-info){--ia-category-accent:var(--group-bright)}
+:root[data-theme=green][data-room-atmosphere] .ia-card{border-top:3px solid var(--group-accent)}
+:root[data-theme=green][data-room-atmosphere] :is(.ia-card-icon,.ia-category-num){background:var(--group-light);color:var(--group-ink);border-color:var(--group-accent)}
+:root[data-theme=green][data-room-atmosphere] .ia-english{color:var(--ia-category-accent)}
+:root[data-theme=green][data-room-atmosphere] .ia-category-heading{color:var(--ia-category-accent)}
+:root[data-theme=green][data-room-atmosphere] .ia-category-heading svg.bdi118-room-icon{width:28px;height:28px;margin-left:auto;flex:none;color:var(--ia-category-accent)}
+:root[data-theme=green][data-room-atmosphere] :is(.shell,.ia-view){font-family:Manrope,Inter,system-ui,sans-serif}
+:root[data-theme=green][data-room-atmosphere] :is(.ia-header h1,.view-heading h1,.ia-category-heading h2){font-family:Lora,Georgia,serif}
+/* Always-light appearance panel, with the recovered Ivory Editorial roles. */
+:root .appearance-dialog{color-scheme:light;background:#FFFDF7!important;color:#111111!important;border-color:#B89A63!important}
+:root .appearance-dialog :is(h2,p,label,small,output,button,select){color:#111111!important}
+:root .appearance-dialog :is(button,select){background:#F4EFE5!important;border-color:#B89A63!important}

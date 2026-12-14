@@ -1,0 +1,26 @@
+MULTIVERSE V11.8 — CORREÇÃO DE INDEPENDÊNCIA CROMÁTICA
+14/12/2026
+
+INSTALAÇÃO
+1. Este pacote incremental serve para a instalação V11.6 ou V11.7 (com as dependências das versões anteriores já presentes).
+2. Extraia e envie os oito arquivos HTML/JS/CSS deste ZIP para a raiz do repositório, substituindo os homônimos. O presente TXT é apenas documentação.
+3. Preserve todos os demais arquivos, as 15 imagens 01.jpg–15.jpg, os links dos Gems e os dados do navegador. Não altere nomes de imagens nem apague IndexedDB ou armazenamento local.
+4. Faça o commit e recarregue a página publicada (Ctrl+F5).
+
+ALTERAÇÕES
+- Base funcional restaurada: themes.js da V11.4, último arquivo anterior disponível que define as 15 identidades. A V11.7 havia derivado cores de interface do gerador de capas. Essa derivação foi removida.
+- Dois módulos e dois estados de preferência independentes: room-atmospheres-v118.js (ambiente) e cover-studio-v117.js (encadernação). Os arquivos com nome v117 são mantidos por compatibilidade; a versão publicada e os parâmetros de cache são V11.8.
+- Estética, Acervo e Estúdio IA: seletor de atmosfera funcional. Estúdio IA e Estúdio Autoral: seletor da paleta de capa, distinto. Selecionar um dos oito modelos da sala não altera as cores do ambiente.
+- 30 paletas de capa e 120 modelos SVG preservados do catálogo V11.7. Prioridade da imagem enviada pelo usuário e campos autorais preservados. Mantidas as preferências antigas de capa e o esquema do IndexedDB.
+- Painel Estética claro; Green Future: seis papéis funcionais por atmosfera, quatro grupos de Gems com famílias de cores, ícone de ciclo da sustentabilidade (reconstrução vetorial do conceito) apenas nos cabeçalhos e fontes Lora/Manrope. As fontes dependem de disponibilidade no navegador; há fontes de reserva.
+
+ESTADO DA RECUPERAÇÃO — NÃO É A IMPLEMENTAÇÃO FINAL DAS 30 ATMOSFERAS DOS AMBIENTES
+Green Future (15): nomes e HEX de superfícies, cartões, cabeçalhos, textos, secundários e bordas recuperados. As quatro famílias de categorias também. As regras de aplicação visual foram implementadas com os dados recuperados; demais detalhes não verificados permanecem na base anterior.
+Blue Infinity (02): Prata Cristal / Safira Imperial. Recuperação parcial dos HEX de superfícies, cartões, textos e bordas. Cabeçalho usa a cor do cartão; texto secundário usa texto recuperado; outros papéis conservam a identidade anterior com adequações de contraste. Não representa a tabela funcional final completa.
+Oxford Imperial (03): Marfim Imperial / Bordô Imperial. Recuperação parcial dos HEX de superfícies, cartões, cabeçalhos e textos. Bordas derivadas por contraste, texto secundário usa texto recuperado. Não representa a tabela funcional final completa.
+Salas 01, 04–14: mantidas as identidades de interface existentes em themes.js V11.4 e nas folhas CSS anteriores. Seletor de atmosfera funcional mostra revisão pendente; não cria uma segunda paleta sem dados. As duas paletas de CAPA permanecem disponíveis para cada uma dessas salas.
+Os HEX das atmosferas funcionais ainda pendentes precisam ser recuperados do histórico Biblioteca digital - parte 1 para concluir a aplicação das 30 atmosferas. Não foram copiados da tabela das capas.
+
+TESTES LOCAIS
+Chromium: 120 combinações de capa automática e 120 amostras SVG; 30 mudanças de paleta de capa sem alterar variáveis da interface + 6 mudanças de atmosfera funcional sem alterar paletas de capa; seleção de modelo/formatos, edição de registro simulado, prioridade de imagem personalizada, prévia mobile. Nenhum erro JavaScript capturado nesses testes.
+Limitações: teste com armazenamento simulado e dependências CDN bloqueadas, sem PDFs reais nem as imagens originais de sala. Publicação GitHub não realizada. Alguns símbolos de capa (01–06 e 15) permanecem reconstruídos a partir de suas descrições, como já informado na V11.7. O conjunto completo de ícones de categorias e paletas funcionais da Parte 1 não foi recuperado; não é apresentada como concluída essa parte da atualização.
