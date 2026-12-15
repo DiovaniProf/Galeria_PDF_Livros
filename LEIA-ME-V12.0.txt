@@ -1,0 +1,22 @@
+MULTIVERSE V12.0 — ESTÚDIOS E CAPAS
+Pacote incremental para o GitHub. Base: V11.8, com o catálogo V11.7.
+
+INSTALAÇÃO
+1. Faça backup do repositório. Extraia o ZIP e envie os oito arquivos de código à raiz do projeto, substituindo os homônimos. Não apague outros arquivos.
+2. Mantenha as imagens 01.jpg–15.jpg, os arquivos das versões anteriores, gems-links.js (links cadastrados), tool-identity.js, estacao-v76.css e demais dependências. O pacote NÃO é uma instalação autônoma.
+3. Faça commit e recarregue a página publicada (Ctrl+F5). Confirme V12.0 no cabeçalho.
+
+ALTERAÇÕES
+- Estúdio de Criação IA: fundo contínuo opaco em toda a tela; site-bg ocultado apenas nessa página. A imagem original da sala permanece nos demais ambientes.
+- 15 salas com duas opções funcionais de atmosfera (seletores ativos); preferências guardadas individualmente. Cores de estúdios separadas das capas e do restante do acervo/leitor.
+- Quatro categorias com cores compartilhadas por grupo, 12 Gems, um ornamento temático por cabeçalho, cartões simétricos, botões VER + claros, contraste e layout responsivo. Links e lógica dos Gems preservados.
+- Caixa Ivory Editorial: superfície #FFFDF7, botões #F4EFE5, texto #111111, nome #B89A63, Expandir #35669B, Concluir edição #427D65. Painel Estética claro. Demais ferramentas preservadas.
+- Estúdio Autoral: harmonização de painéis, campos e textos com o ambiente. Green Future: PDF em verde e capa em terracota pastel.
+- Prévia: remove sombras/transformações e fundos redundantes do contêiner das capas automáticas, ajusta caixa de prévia e metadados à proporção do SVG. Sem mudança na arte da capa, símbolo, molduras, gradientes ou tipografia do SVG. As capas enviadas mantêm prioridade.
+- 15 símbolos de capa, 30 paletas, 120 combinações: arquivos cover-catalog-v117.js e cover-studio-v117.js e CSS preservados exatamente da V11.8. Nenhum arquivo de imagem novo.
+
+FIDELIDADE DAS ATMOSFERAS DOS ESTÚDIOS — PARTE 1
+A recuperação do histórico não trouxe todos os códigos exatos da última aprovação. Green Future: valores funcionais recuperados (Horizonte Regenerativo / Refúgio da Terra), 4 famílias cromáticas e Lora/Manrope. Blue Infinity (Prata Cristal / Safira Imperial) e Oxford Imperial (Marfim Imperial / Bordô Imperial): recuperação parcial da V11.8. As outras 12 salas: identidade funcional anterior + modo de contraste provisório, derivado da própria paleta funcional antiga (não das capas); identificados como provisórios na interface. Ornamentos dos cabeçalhos das salas 01–14: reconstruções temáticas provisórias, não confirmação de geometria original. A interface não declara essas alternativas como as paletas aprovadas. Quando os códigos originais estiverem disponíveis, atualizar a matriz data de room-atmospheres-v118.js sem mudar o catálogo de capas. O status da V12.0 é atualização funcional, não homologação integral da estética Parte 1.
+
+VALIDAÇÃO
+Sintaxe de todos os JS do pacote; em Chromium isolado com HTML/CSS/JS locais injetados, 15 salas x 2 seleções, fundo oculto em todas as 30 seleções, 12 Gems e 4 ornamentos, 120 SVGs dinâmicos e 120 amostras, independência entre ambiente e capa (amostra Art Universe), contêiner = SVG nos quatro formatos (Art Universe), layout mobile 390 px sem overflow horizontal. Não houve erro de script durante essa sequência. A execução completa no domínio publicado, arquivos externos, PDFs, IndexedDB e ferramentas antigas dependentes dos arquivos não recuperados não foram testados. Não houve publicação direta.
