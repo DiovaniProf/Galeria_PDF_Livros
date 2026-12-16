@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071427">
   <meta name="description" content="Biblioteca Digital Imersiva: transforme PDFs em livros folheáveis e organize sua galeria com capas personalizadas.">
-  <title>Biblioteca Digital Imersiva V13.1 | Universos do Conhecimento</title>
+  <title>Biblioteca Digital Imersiva V13.2 | Universos do Conhecimento</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="themes.css?v=10.5">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-  <script defer src="cover-catalog-v117.js?v=13.1"></script>
-  <script defer src="cover-studio-v117.js?v=13.1"></script>
-  <script defer src="app.js?v=13.1"></script>
+  <script defer src="cover-catalog-v117.js?v=13.2"></script>
+  <script defer src="cover-studio-v117.js?v=13.2"></script>
+  <script defer src="app.js?v=13.2"></script>
   <script defer src="annotations-v7.js?v=10.9"></script>
   <script defer src="reader-v4.js?v=10.8"></script>
   <script defer src="copies-v51.js"></script>
-  <script defer src="room-atmospheres-v118.js?v=13.1"></script>
-  <script defer src="themes.js?v=13.1"></script>
+  <script defer src="room-atmospheres-v118.js?v=13.2"></script>
+  <script defer src="themes.js?v=13.2"></script>
   <link rel="stylesheet" href="adaptive.css?v=10.0">
   <link rel="stylesheet" href="annotations-v7.css?v=10.0">
   <script defer src="adaptive.js?v=10.0"></script>
@@ -36,24 +36,26 @@
   <link rel="stylesheet" href="wonder-creative-v113.css?v=11.3">
   <link rel="stylesheet" href="art-gallery-v114.css?v=11.4">
   <link rel="stylesheet" href="cover-layout-v115.css?v=11.5">
-  <link rel="stylesheet" href="cover-studio-v117.css?v=13.1">
-  <link rel="stylesheet" href="room-atmospheres-v118.css?v=13.1">
+  <link rel="stylesheet" href="cover-studio-v117.css?v=13.2">
+  <link rel="stylesheet" href="room-atmospheres-v118.css?v=13.2">
   <script defer src="gems-links.js?v=11.0"></script>
   <script defer src="estudio-ia-v110.js?v=11.3"></script>
-  <link rel="stylesheet" href="multiverse-v130.css?v=13.1">
-  <script defer src="multiverse-v130.js?v=13.1"></script>
-  <link rel="stylesheet" href="multiverse-v131.css?v=13.1">
+  <link rel="stylesheet" href="multiverse-v130.css?v=13.2">
+  <script defer src="multiverse-v130.js?v=13.2"></script>
+  <link rel="stylesheet" href="multiverse-v131.css?v=13.2">
+<link rel="stylesheet" href="multiverse-v132.css?v=13.2">
+<script defer src="multiverse-v132.js?v=13.2"></script>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
   <section id="universePortal" class="universe-portal" aria-labelledby="portalTitle">
- <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V13.1 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
+ <header class="portal-heading"><span class="portal-kicker">BIBLIOTECA DIGITAL IMERSIVA · V13.2 · INFINITE WORLDS</span><h1 id="portalTitle">Escolha seu universo.</h1><p>15 universos de aprendizagem. Muitos universos, infinitas formas de aprender.</p></header>
  <div class="room-portal-actions"><button class="btn btn-outline" data-room-help>Como usar o Espaço CriAtivo</button></div><div id="universeGrid" class="universe-grid"></div>
  <footer class="portal-foot">Acervo · Leitor · Diário · Estúdio · Portfólio <span>Seus registros permanecem disponíveis em todos os universos.</span></footer>
 </section>
 <div id="app" class="shell" hidden>
     <header class="topbar">
-      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V13.1 · INFINITE WORLDS</small></span></a>
+      <a class="brand" href="#biblioteca" aria-label="Biblioteca Digital, página inicial"><span class="brand-mark">◈</span><span>BIBLIOTECA <b>DIGITAL</b><small>IMERSIVA · V13.2 · INFINITE WORLDS</small></span></a>
       <nav class="topnav" aria-label="Navegação principal">
         <button class="nav-btn active" data-view="biblioteca">Acervo</button>
         <button class="nav-btn" data-view="leitor">Leitor</button>
@@ -142,13 +144,13 @@
 </div>
 <p class="ratio-help">A imagem será enquadrada integralmente, sem cortes. A escolha também será aplicada à galeria.</p>
 </div>
-<section id="bdi116-controls" hidden aria-label="Estúdio de Encadernação"><h3 id="bdi117-heading">Estúdio de Encadernação</h3><label><span id="bdi117-form-room">Paleta da capa</span><select id="bdi116-atmosphere"></select></label><label>Modelo de capa<select id="bdi116-mode"><option value="auto">Automática — acompanha a paleta de capa selecionada</option><option value="custom">Personalizar elementos</option></select></label><p>Acabamento ativo: <strong id="bdi116-current"></strong>. Os campos vazios não aparecem na capa.</p><div class="bdi116-fields"><label>Subtítulo<input id="bdi116-subtitle" maxlength="180" placeholder="Opcional"></label><label>Coleção<input id="bdi116-collection" maxlength="100" placeholder="Opcional"></label><label>Instituição<input id="bdi116-institution" maxlength="100" placeholder="Opcional"></label><label>Ano<input id="bdi116-year" maxlength="24" placeholder="Opcional"></label><label>Edição<input id="bdi116-edition" maxlength="50" placeholder="Opcional"></label></div><div id="bdi116-custom" hidden><label>Acabamento<select id="bdi116-style"><option value="auto">Acompanhar a paleta de capa</option></select></label><div class="bdi116-checks"><label><input id="bdi116-symbol" type="checkbox" checked>Símbolo da sala</label><label><input id="bdi116-frame" type="checkbox" checked>Moldura dupla</label><label><input id="bdi116-arcs" type="checkbox" checked>Dois arcos</label><label><input id="bdi116-spine" type="checkbox" checked>Lombada frontal</label></div></div><button type="button" id="bdi117-form-catalog" class="btn btn-outline">Ver os 8 modelos desta sala</button><p>Se enviar uma imagem personalizada, ela terá prioridade sobre o modelo automático.</p><button type="button" class="btn btn-outline" id="bdi116-remove-image" hidden>Remover imagem e usar modelo</button></section>
+<div class="panel-heading v132-step3"><span class="step">03</span><div><h2>Estética da publicação</h2><p>Encadernação e paletas da capa</p></div></div><section id="bdi116-controls" hidden aria-label="Estúdio de Encadernação"><h3 id="bdi117-heading">Estúdio de Encadernação</h3><label><span id="bdi117-form-room">Paleta da capa</span><select id="bdi116-atmosphere"></select></label><label>Modelo de capa<select id="bdi116-mode"><option value="auto">Automática — acompanha a paleta de capa selecionada</option><option value="custom">Personalizar elementos</option></select></label><p>Acabamento ativo: <strong id="bdi116-current"></strong>. Os campos vazios não aparecem na capa.</p><div class="bdi116-fields"><label>Subtítulo<input id="bdi116-subtitle" maxlength="180" placeholder="Opcional"></label><label>Coleção<input id="bdi116-collection" maxlength="100" placeholder="Opcional"></label><label>Instituição<input id="bdi116-institution" maxlength="100" placeholder="Opcional"></label><label>Ano<input id="bdi116-year" maxlength="24" placeholder="Opcional"></label><label>Edição<input id="bdi116-edition" maxlength="50" placeholder="Opcional"></label></div><div id="bdi116-custom" hidden><label>Acabamento<select id="bdi116-style"><option value="auto">Acompanhar a paleta de capa</option></select></label><div class="bdi116-checks"><label><input id="bdi116-symbol" type="checkbox" checked>Símbolo da sala</label><label><input id="bdi116-frame" type="checkbox" checked>Moldura dupla</label><label><input id="bdi116-arcs" type="checkbox" checked>Dois arcos</label><label><input id="bdi116-spine" type="checkbox" checked>Lombada frontal</label></div></div><button type="button" id="bdi117-form-catalog" class="btn btn-outline">Ver os 8 modelos desta sala</button><p>Se enviar uma imagem personalizada, ela terá prioridade sobre o modelo automático.</p><button type="button" class="btn btn-outline" id="bdi116-remove-image" hidden>Remover imagem e usar modelo</button></section>
 <div class="uploads"><label class="upload-box" id="pdfDrop"><input id="pdfInput" type="file" accept="application/pdf,.pdf"><span class="upload-icon">▤</span><b>Selecionar PDF <strong>*</strong></b><small id="pdfFileLabel">Clique ou arraste seu documento</small><span class="upload-foot">Arquivo .pdf (para PPTX, exporte como PDF 16:9)</span></label><label class="upload-box" id="coverDrop"><input id="coverInput" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-icon">▧</span><b>Capa personalizada</b><small id="coverFileLabel">Clique ou arraste uma imagem</small><span class="upload-foot">JPG, PNG ou WebP · opcional</span></label></div>
             <label class="check-option"><input id="downloadInput" type="checkbox" checked><span>Permitir que o leitor baixe o PDF original</span></label>
-            <div class="form-actions"><button type="button" id="cancelEdit" class="btn btn-outline">Cancelar</button><button type="submit" id="saveBook" class="btn btn-primary">✦ Publicar na biblioteca</button></div>
+            <div class="panel-heading v132-step4"><span class="step">04</span><div><h2>Publicação</h2><p>Conferência e inclusão no acervo</p></div></div><div class="form-actions"><button type="button" id="cancelEdit" class="btn btn-outline">Cancelar</button><button type="submit" id="saveBook" class="btn btn-primary">✦ Publicar na biblioteca</button></div>
             <div class="form-hint">ℹ Esta versão salva os livros neste navegador, usando IndexedDB. Para compartilhar o acervo entre dispositivos, será necessário integrar armazenamento remoto.</div>
           </form>
-          <aside class="panel preview-panel"><div class="panel-heading"><span class="step">03</span><div><h2>Prévia da publicação</h2><p>Prévia tridimensional da capa</p></div></div><div class="preview-stage"><div id="previewCover" class="preview-cover"><div class="cover-placeholder"><span>✦</span><b>SEU LIVRO</b><small>CAPA PERSONALIZADA</small></div></div></div><div class="preview-meta"><span id="previewCategory">CATEGORIA</span><h3 id="previewTitle">Título do livro</h3><p id="previewAuthor">Autor / responsável</p></div><div class="preview-tip"><span id="previewFormatTip">A4: 1680 × 2376 px.</span> A imagem inteira será preservada, sem recortes. A proporção da capa não modifica as páginas do PDF.</div></aside>
+          <aside class="panel preview-panel"><div class="panel-heading"><span class="step">✦</span><div><h2>Prévia da publicação</h2><p>Prévia tridimensional da capa</p></div></div><div class="preview-stage"><div id="previewCover" class="preview-cover"><div class="cover-placeholder"><span>✦</span><b>SEU LIVRO</b><small>CAPA PERSONALIZADA</small></div></div></div><section id="v132-models" aria-label="Oito modelos de capa"></section><div class="preview-meta"><span id="previewCategory">CATEGORIA</span><h3 id="previewTitle">Título do livro</h3><p id="previewAuthor">Autor / responsável</p></div><div class="preview-tip"><span id="previewFormatTip">A4: 1680 × 2376 px.</span> A imagem inteira será preservada, sem recortes. A proporção da capa não modifica as páginas do PDF.</div></aside>
         </div>
       </section>
       <section id="view-leitor" class="view" aria-label="Sala de leitura"><div class="view-heading"><div><div class="eyebrow">INVESTIGAR</div><h1>Sala de <em>leitura</em></h1><p>Escolha um livro e retome sua jornada. Os seis modos de leitura estão disponíveis.</p></div></div><div id="readerBooks" class="v6-list"></div></section>
