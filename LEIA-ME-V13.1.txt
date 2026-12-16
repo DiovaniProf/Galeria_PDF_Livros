@@ -1,0 +1,6 @@
+V13.1 — atualização incremental sobre V13.0.1.
+Copie os arquivos e a pasta android para a raiz existente, preservando todos os demais arquivos e imagens desktop. Não substitua o repositório inteiro. Não limpe o IndexedDB nem os dados do navegador.
+Acervo e Leitor: superfícies temáticas, cabeçalho sem fundos isolados, miniaturas maiores e proporcionais, capas vetoriais também nas listas, layout responsivo.
+Estética: removido seletor de atmosfera do painel e do Acervo; mantidos modos de imagem e controles existentes. Seletor de atmosfera permanece no Estúdio IA.
+Seletores de cores: camada visual adicional usando valores existentes.
+Limitação: códigos finais das 30 atmosferas da Parte 1 não foram recuperados integralmente. Não foram inventadas substituições. A integração de capas e os seis ambientes Android da V13.0 foram preservados. Validação estática de JavaScript; não houve teste no site publicado.
