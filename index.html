@@ -11,14 +11,14 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-  <script defer src="cover-catalog-v117.js?v=13.2"></script>
-  <script defer src="cover-studio-v117.js?v=13.2"></script>
-  <script defer src="app.js?v=13.2"></script>
+  <script defer src="cover-catalog-v117.js?v=15.0"></script>
+  <script defer src="cover-studio-v117.js?v=15.0"></script>
+  <script defer src="app.js?v=15.0"></script>
   <script defer src="annotations-v7.js?v=10.9"></script>
   <script defer src="reader-v4.js?v=10.8"></script>
   <script defer src="copies-v51.js"></script>
-  <script defer src="room-atmospheres-v118.js?v=13.2"></script>
-  <script defer src="themes.js?v=13.2"></script>
+  <script defer src="room-atmospheres-v118.js?v=15.0"></script>
+  <script defer src="themes.js?v=15.0"></script>
   <link rel="stylesheet" href="adaptive.css?v=10.0">
   <link rel="stylesheet" href="annotations-v7.css?v=10.0">
   <script defer src="adaptive.js?v=10.0"></script>
@@ -36,15 +36,15 @@
   <link rel="stylesheet" href="wonder-creative-v113.css?v=11.3">
   <link rel="stylesheet" href="art-gallery-v114.css?v=11.4">
   <link rel="stylesheet" href="cover-layout-v115.css?v=11.5">
-  <link rel="stylesheet" href="cover-studio-v117.css?v=13.2">
-  <link rel="stylesheet" href="room-atmospheres-v118.css?v=13.2">
+  <link rel="stylesheet" href="cover-studio-v117.css?v=15.0">
+  <link rel="stylesheet" href="room-atmospheres-v118.css?v=15.0">
   <script defer src="gems-links.js?v=11.0"></script>
   <script defer src="estudio-ia-v110.js?v=11.3"></script>
-  <link rel="stylesheet" href="multiverse-v130.css?v=13.2">
-  <script defer src="multiverse-v130.js?v=13.2"></script>
-  <link rel="stylesheet" href="multiverse-v131.css?v=13.2">
-<link rel="stylesheet" href="multiverse-v132.css?v=13.2">
-<script defer src="multiverse-v132.js?v=13.2"></script>
+  <link rel="stylesheet" href="multiverse-v130.css?v=15.0">
+  <script defer src="multiverse-v130.js?v=15.0"></script>
+  <link rel="stylesheet" href="multiverse-v131.css?v=15.0">
+<link rel="stylesheet" href="multiverse-v132.css?v=15.0">
+<script defer src="multiverse-v132.js?v=15.0"></script>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"></div>
@@ -158,7 +158,7 @@
         <div class="ia-header"><div><div class="eyebrow">ATELIÊ DE AUTORIA DIGITAL</div><h1>Estúdio de <em>Criação IA</em></h1><p>Imagine. Transforme. Produza. Compartilhe.</p><p class="ia-lead">Escolha uma ferramenta especializada para transformar suas fontes de conhecimento em experiências de aprendizagem.</p></div><div class="ia-header-actions"><button type="button" class="btn btn-outline" data-view="gerador">← Voltar ao Estúdio</button><button type="button" class="btn btn-outline" id="iaManage">⚙ Gerenciar links dos Gems</button></div></div>
         <div class="ia-toolbar"><div><strong id="iaCount">0 de 12 Gems conectados</strong><p>Os acessos serão habilitados à medida que os links forem cadastrados.</p></div><label class="ia-filter">Pesquisar ferramentas<input id="iaSearch" type="search" placeholder="Ex.: HQ, avaliação, plano de aula"></label></div>
         <div class="bdi118-room-choice"><label for="bdi118-ia-room-select">Atmosfera do ambiente</label><select id="bdi118-ia-room-select"></select><small data-room-atmosphere-status></small></div><div id="bdi116-ia-atmosphere" hidden><label><span id="bdi117-ia-room">Paleta da capa</span><select id="bdi116-ia-select"></select></label><p>A escolha altera apenas as capas automáticas, sem mudar as cores do ambiente.</p><button type="button" id="bdi117-ia-catalog" class="btn btn-outline">Ver os 8 modelos desta sala</button></div>
-<div id="iaCatalog"></div><p id="iaEmpty" hidden>Nenhuma ferramenta corresponde à pesquisa.</p>
+<p><a class="btn btn-outline" href="catalogo-visual-gems.html" target="_blank" rel="noopener">Consultar artes recuperadas dos Gems</a></p><div id="iaCatalog"></div><p id="iaEmpty" hidden>Nenhuma ferramenta corresponde à pesquisa.</p>
         <div class="ia-workflow"><strong>Do conteúdo à produção</strong><div><span>01 · Escolha uma ferramenta</span><span>02 · Produza no Gemini</span><span>03 · Importe o resultado à biblioteca</span></div><p>Os Gems abrem em outra aba. O envio de materiais e a importação do resultado são feitos pelo usuário, de acordo com os formatos aceitos pela biblioteca.</p></div>
       </section>
       <section id="view-diario" class="view" aria-label="Diário de aprendizagem"><div class="view-heading"><div><div class="eyebrow">REFLETIR</div><h1>Diário de <em>aprendizagem</em></h1><p>Reúna registros de todos os livros. Abra a página de origem para continuar a reflexão.</p></div><button class="btn btn-outline" id="diaryBackupV6">Exportar diários JSON</button></div><div class="v6-filter"><label for="diarySearch">Pesquisar registros</label><input id="diarySearch" type="search" placeholder="Livro, conceito ou reflexão"><label for="diaryTypeFilter">Categoria</label><select id="diaryTypeFilter"><option value="">Todas</option><option>Aprendizagem</option><option>Questionamento</option><option>Reflexão crítica</option><option>Conexão interdisciplinar</option><option>Síntese pessoal</option><option>Registro livre</option></select></div><div id="diarySummary" class="v6-summary"></div><div id="diaryEntries" class="v6-list"></div></section>
